@@ -65,11 +65,10 @@ var CSS=[
 "html[lang=ko] .ms-pick small,html[lang=ko] .ms-recent small,html[lang=ko] .ms-sec>h3{letter-spacing:.02em}",
 "@media(max-width:700px){.ms-row{grid-template-columns:1fr;gap:4px}.ms-src{columns:1}.ms-lock{padding:28px 22px}}",
 "@media(prefers-reduced-motion:reduce){.ms-card{transition:none}}",
-".links a.ms-nav{opacity:1;color:#7a5210;font-weight:600;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#fff8e8 0%,#f7e2b4 55%,#efcd85 100%);border:1px solid #dfb766;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 8px -3px rgba(170,120,30,.45)}",
-".links a.ms-nav svg{color:#b07a1c}",
-".links a.ms-nav:hover{background:linear-gradient(135deg,#fff3d6 0%,#f2d394 55%,#e6bb62 100%);text-decoration:none}",
-".links a.ms-nav[aria-current=page]{color:#5c3c06;background:linear-gradient(135deg,#f6dea6 0%,#e9bf6c 60%,#d9a64a 100%);border-color:#c8963e}",
-"@media(max-width:820px){.links a.ms-nav{background:none;border:0;border-bottom:1px solid #e3e8f0;border-radius:0;box-shadow:none;padding:12px 0;color:#9a6a14}.links a.ms-nav[aria-current=page]{background:none;color:#7a5210}}",
+".links a.ms-nav{opacity:1;color:#9b6a10;font-weight:600}",
+".links a.ms-nav svg{color:#c08a2a}",
+".links a.ms-nav:hover{color:#80570a;text-decoration:none}",
+".links a.ms-nav[aria-current=page]{color:#80570a;font-weight:700}",
 ":root{--ms-serif:'Iowan Old Style','Charter',Georgia,'Noto Serif KR','Nanum Myeongjo',serif}"
 ].join("\n");
 var T={ko:{lockT:"랩 멤버 전용",lockP:"NAMED Lab 구성원만 볼 수 있는 공간입니다. 비밀번호를 입력해 주세요.",pw:"비밀번호",go:"열기",bad:"비밀번호가 맞지 않습니다.",wait:"여는 중…",fail:"글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",issues:"지난 글",count:function(n){return n+"개의 글";},back:"← 목록으로",relock:"잠그기",
