@@ -102,9 +102,9 @@ function render(){var t=T[lang];if(!root)return;document.querySelectorAll("[data
  root.querySelectorAll("[data-ms-l]").forEach(function(b){b.onclick=function(){lang=b.getAttribute("data-ms-l");try{localStorage.setItem("msLang",lang);}catch(e){}render();};});
  var f=document.getElementById("msForm");if(f)f.onsubmit=function(e){e.preventDefault();var btn=root.querySelector(".ms-go"),pw=document.getElementById("msPw").value,er=document.getElementById("msErr");btn.disabled=true;btn.textContent=t.wait;er.textContent="";
   unlock(pw).then(function(P){posts=P;try{sessionStorage.setItem("msPw",pw);}catch(_){}render();}).catch(function(x){btn.disabled=false;btn.textContent=t.go;er.textContent=(x&&x.message==="http")?t.fail:t.bad;var i=document.getElementById("msPw");if(i)i.select();});};
- var bk=document.getElementById("msBack");if(bk)bk.onclick=function(){view=null;render();window.scrollTo(0,0);};
+ var bk=document.getElementById("msBack");if(bk)bk.onclick=function(){view=null;render();window.scrollTo({top:0,left:0,behavior:"instant"});};
  var rl=document.getElementById("msRelock");if(rl)rl.onclick=function(){posts=null;view=null;try{sessionStorage.removeItem("msPw");}catch(_){}render();};
- root.querySelectorAll("[data-ms-id]").forEach(function(b){b.onclick=function(){view=b.getAttribute("data-ms-id");render();var pg=document.querySelector('.page[data-page="members"]');(root||pg).scrollIntoView({block:"start"});};});}
+ root.querySelectorAll("[data-ms-id]").forEach(function(b){b.onclick=function(){view=b.getAttribute("data-ms-id");render();var pg=document.querySelector('.page[data-page="members"]');(root||pg).scrollIntoView({block:"start",behavior:"instant"});};});}
 function article(p){var t=T[lang],c=p[lang]||p.en||p.ko,L=t.L;
  var h='<article class="ms-art"><div class="ms-meta"><span class="ms-no">ISSUE '+String(p.no).padStart(2,"0")+'</span><span>'+esc(p.date)+'</span>'+(p.window?'<span class="ms-dot"></span><span>'+esc(p.window)+'</span>':'')+'</div><h1>'+esc(c.title)+'</h1>'+(c.dek?'<p class="ms-dek">'+esc(c.dek)+'</p>':'')+
  '<div class="ms-by"><span>'+t.by+'</span><span class="ms-dot"></span><span>'+t.min(mins(p))+'</span>'+((p.tags||[]).length?'<span class="ms-dot"></span><span>'+(p.tags||[]).map(esc).join(" · ")+'</span>':'')+'</div>';
@@ -129,6 +129,6 @@ function mount(){if(document.getElementById("msApp"))return;
  (pw?unlock(pw).then(function(P){posts=P;}).catch(function(){}):Promise.resolve()).then(render);
  try{if(location.hash==="#members"&&typeof route==="function")route(true);}catch(e){}
 }
-document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href="#members"]');if(!a)return;if(view){view=null;render();}setTimeout(function(){window.scrollTo(0,0);},0);});
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href="#members"]');if(!a)return;if(view){view=null;render();if(location.hash==="#members")window.scrollTo({top:0,left:0,behavior:"instant"});}});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
 })();
