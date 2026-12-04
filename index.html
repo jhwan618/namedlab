@@ -1702,7 +1702,7 @@ function route(first){
   $$("#links a").forEach(a=>{const on=a.dataset.group?GROUPS[a.dataset.group].includes(id):a.getAttribute("href")==="#"+id; on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");});
   setMenu(false);
   if(first!==true && Object.keys(PG).some(k=>PG[k]!==1)){ const ch=Object.keys(PG).filter(k=>PG[k]!==1); ch.forEach(k=>PG[k]=1); if(ch.includes("pubs")) renderPubs(); if(ch.includes("patents")) renderPatents(); if(ch.includes("news")||ch.includes("gallery")) renderAll(); }
-  if(first!==true) window.scrollTo(0,0);
+  if(first!==true) window.scrollTo({top:0,left:0,behavior:"instant"});
   drawAllArt(); id==="home"?hero.start():hero.stop();
 }
 window.addEventListener("hashchange",route);
@@ -1733,6 +1733,6 @@ let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>
 route(true);
 </script>
 <script src="banners.js?v=20261204"></script>
-<script src="members.js?v=20261204b"></script>
+<script src="members.js?v=20261204c"></script>
 </body>
 </html>
