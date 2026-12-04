@@ -129,5 +129,6 @@ function mount(){if(document.getElementById("msApp"))return;
  (pw?unlock(pw).then(function(P){posts=P;}).catch(function(){}):Promise.resolve()).then(render);
  try{if(location.hash==="#members"&&typeof route==="function")route(true);}catch(e){}
 }
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href="#members"]');if(!a)return;if(view){view=null;render();}setTimeout(function(){window.scrollTo(0,0);},0);});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
 })();
