@@ -37,8 +37,30 @@ var CSS=[
 "body.lg .page[data-page=home] .hero .wrap{padding-top:184px}",
 "body.lg .sub-hero{padding-top:152px}",
 "}",
+"@media (max-width:820px){",
+"body.lg .nav{top:8px;margin:8px 10px -56px;border:0;border-radius:999px;isolation:isolate;",
+" background:rgba(255,255,255,.5);backdrop-filter:blur(10px) saturate(160%);-webkit-backdrop-filter:blur(10px) saturate(160%);",
+" box-shadow:inset 0 0 0 .5px rgba(10,32,64,.12),inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px rgba(10,32,64,.1);transition:background .45s,box-shadow .45s}",
+"body.lg.refr .nav{backdrop-filter:url(#lgRefr) blur(6px) saturate(160%)}",
+"body.lg .nav .wrap{height:48px;padding:0 6px 0 16px}",
+"body.lg .nav .brand,body.lg .burger span{transition:color .35s,background .35s}",
+"body.lg .nav.dark{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.16),0 8px 24px rgba(0,0,0,.2)}",
+"body.lg .nav.dark .brand{color:#fff}body.lg .nav.dark .brand small{color:rgba(255,255,255,.55)}",
+"body.lg .nav.dark .burger span{background:#fff}",
+"body.lg .burger{margin-right:0;padding:10px 12px;border-radius:999px}",
+"body.lg .links{top:calc(100% + 8px);left:0;right:0;border:0;border-radius:24px;padding:6px 20px 12px;",
+" background:#fbfcfe;",
+" box-shadow:inset 0 0 0 .5px rgba(10,32,64,.12),inset 0 1px 0 rgba(255,255,255,.85),0 18px 44px rgba(10,32,64,.2);max-height:calc(100vh - 90px);overflow:auto}",
+"body.lg .links.open{animation:lgpan .22s ease both}",
+"body.lg .links a{border-bottom-color:rgba(10,32,64,.08)}",
+"body.lg .links>a:last-child{border-bottom:0}",
+"body.lg .links .dd .ddm{background:none;border-bottom-color:rgba(10,32,64,.08)}",
+"body.lg .page[data-page=home] .hero .wrap{padding-top:176px}",
+"body.lg .sub-hero{padding-top:144px}",
+"@keyframes lgpan{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}",
+"}",
 ".lg-lens{display:none}",
-"@media (prefers-reduced-motion:reduce){body.lg .lg-lens,body.lg .ddm{transition:none;animation:none}}"
+"@media (prefers-reduced-motion:reduce){body.lg .lg-lens,body.lg .ddm,body.lg .links.open{transition:none;animation:none}}"
 ].join("\n");
 
 function mount(){
@@ -57,7 +79,7 @@ function mount(){
  if(chromium) body.classList.add("refr");
  var map=svg.querySelector("#lgMap"), lastW=0, lastH=0;
  function buildMap(){
-  if(!chromium||!desk.matches) return;
+  if(!chromium) return;
   var r=nav.getBoundingClientRect(), W=Math.round(r.width), H=Math.round(r.height);
   if(!W||!H||(W===lastW&&H===lastH)) return; lastW=W; lastH=H;
   var cv=document.createElement("canvas"); cv.width=W; cv.height=H;
@@ -95,7 +117,6 @@ function mount(){
 
  /* dark glass while the bar sits over a navy band */
  function onScroll(){
-  if(!desk.matches){nav.classList.remove("dark");return;}
   var nb=nav.getBoundingClientRect(), mid=(nb.top+nb.bottom)/2, dark=false;
   var els=document.querySelectorAll(".page.on .hero,.page.on .band.navy,.page.on .navy,footer");
   for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect(); if(r.height&&r.top<=mid&&r.bottom>=mid){
