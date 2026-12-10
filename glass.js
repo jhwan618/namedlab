@@ -90,6 +90,15 @@ var CSS=[
 "body.lg .mem .ph .mtag{background:rgba(255,255,255,.62);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);",
 " box-shadow:inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 1px 0 #fff,0 4px 14px rgba(10,32,64,.18)}",
 "@media (prefers-reduced-motion:reduce){body.lg .pt:hover,body.lg .mem:hover .ph,body.lg .gal figure:hover .ph,body.lg .clk:hover .ph{transform:none}}",
+"/* publications: filter bar follows under the nav */",
+"body.lg .page[data-page=publications] .tools{position:sticky;top:76px;z-index:20;width:fit-content;max-width:100%;padding:6px;gap:6px;border-radius:999px;",
+" background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);",
+" box-shadow:inset 0 0 0 .5px rgba(10,32,64,.12),inset 0 1px 0 rgba(255,255,255,.95),0 8px 24px rgba(10,32,64,.08)}",
+"body.lg .page[data-page=publications] .tools .chip,body.lg .page[data-page=publications] .tools .search{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;background:transparent}",
+"body.lg .page[data-page=publications] .tools .chip:hover{background:rgba(10,32,64,.06)}",
+"body.lg .page[data-page=publications] .tools .chip[aria-pressed=true]{background:rgba(10,32,64,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}",
+"body.lg .page[data-page=publications] .tools .search{background:rgba(10,32,64,.05);min-width:240px}",
+"@media (max-width:820px){body.lg .page[data-page=publications] .tools{top:64px;border-radius:22px;width:auto}body.lg .page[data-page=publications] .tools .search{min-width:0;flex:1 1 100%}}",
 ".lg-lens{display:none}",
 "@media (prefers-reduced-motion:reduce){body.lg .lg-lens,body.lg .ddm,body.lg .links.open{transition:none;animation:none}}"
 ].join("\n");
