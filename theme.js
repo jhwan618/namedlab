@@ -1,9 +1,9 @@
-/* NAMED Lab — dark mode. Follows the device setting until the visitor picks a theme with the nav button. */
+/* NAMED Lab — dark mode. Light by default; the nav button switches and remembers the choice. */
 (function(){
 "use strict";
-var KEY="namedTheme", root=document.documentElement, mq=matchMedia("(prefers-color-scheme: dark)");
+var KEY="namedTheme", root=document.documentElement;
 function saved(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
-function current(){return saved()||(mq.matches?"dark":"light");}
+function current(){return saved()==="dark"?"dark":"light";}
 function apply(t){ if(t==="dark") root.setAttribute("data-theme","dark"); else root.removeAttribute("data-theme"); sync(); }
 apply(current());
 
@@ -92,6 +92,5 @@ function mount(){
  btn.addEventListener("click",function(){ var t=root.getAttribute("data-theme")==="dark"?"light":"dark"; try{localStorage.setItem(KEY,t);}catch(e){} apply(t); });
  sync();
 }
-mq.addEventListener&&mq.addEventListener("change",function(){ if(!saved()) apply(current()); });
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mount); else mount();
 })();
