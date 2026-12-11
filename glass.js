@@ -106,7 +106,7 @@ var CSS=[
 function mount(){
  var nav=document.querySelector("header.nav"), links=document.getElementById("links");
  if(!nav||!links||document.getElementById("lgRefr")) return;
- var st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st);
+ if(!document.getElementById("lgcss")){var st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st);}
  var body=document.body; body.classList.add("lg");
  var desk=matchMedia("(min-width:821px)");
  var ua=navigator.userAgent, chromium=/Chrom(e|ium)\//.test(ua)&&!/Firefox\//.test(ua);

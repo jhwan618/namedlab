@@ -83,7 +83,7 @@ function sync(){ if(!btn) return; var dark=root.getAttribute("data-theme")==="da
  btn.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode"); btn.setAttribute("aria-pressed",String(dark)); btn.title=dark?"라이트 모드":"다크 모드"; }
 
 function mount(){
- var st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st);
+ if(!document.getElementById("lgcss")){var st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st);}
  var wrap=document.querySelector("header.nav .wrap"); if(!wrap||document.querySelector(".th-btn")) return;
  btn=document.createElement("button"); btn.type="button"; btn.className="th-btn";
  btn.innerHTML='<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/></svg>'+
