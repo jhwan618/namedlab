@@ -4,7 +4,7 @@
 if(/[?&]glass=0/.test(location.search)) return;
 
 var CSS=[
-"@media (min-width:821px){",
+"@media (min-width:981px){",
 "body.lg .nav{top:12px;margin:12px auto -64px;width:min(1120px,calc(100% - 24px));border:0;border-radius:999px;isolation:isolate;",
 " background:rgba(255,255,255,.5);backdrop-filter:blur(10px) saturate(160%);-webkit-backdrop-filter:blur(10px) saturate(160%);",
 " box-shadow:inset 0 0 0 .5px rgba(10,32,64,.12),inset 0 1px 0 rgba(255,255,255,.7),0 8px 28px rgba(10,32,64,.08);transition:background .45s,box-shadow .45s}",
@@ -37,7 +37,7 @@ var CSS=[
 "body.lg .page[data-page=home] .hero .wrap{padding-top:184px}",
 "body.lg .sub-hero{padding-top:152px}",
 "}",
-"@media (max-width:820px){",
+"@media (max-width:980px){",
 "body.lg .nav{top:8px;margin:8px 10px -56px;border:0;border-radius:999px;isolation:isolate;",
 " background:rgba(255,255,255,.5);backdrop-filter:blur(10px) saturate(160%);-webkit-backdrop-filter:blur(10px) saturate(160%);",
 " box-shadow:inset 0 0 0 .5px rgba(10,32,64,.12),inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px rgba(10,32,64,.1);transition:background .45s,box-shadow .45s}",
@@ -98,7 +98,9 @@ var CSS=[
 "body.lg .page[data-page=publications] .tools .chip:hover{background:rgba(10,32,64,.06)}",
 "body.lg .page[data-page=publications] .tools .chip[aria-pressed=true]{background:rgba(10,32,64,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}",
 "body.lg .page[data-page=publications] .tools .search{background:rgba(10,32,64,.05);min-width:240px}",
-"@media (max-width:820px){body.lg .page[data-page=publications] .tools{top:64px;border-radius:22px;width:auto}body.lg .page[data-page=publications] .tools .search{min-width:0;flex:1 1 100%}}",
+"@media (max-width:980px){body.lg .page[data-page=publications] .tools{top:64px;border-radius:22px;width:auto}body.lg .page[data-page=publications] .tools .search{min-width:0;flex:1 1 100%}}",
+"body.lg .links>a,body.lg .dd>a,body.lg .brand{white-space:nowrap}",
+"@media (min-width:981px) and (max-width:1180px){body.lg .links{gap:0}body.lg .links>a,body.lg .dd>a{padding:6px 8px;font-size:13.5px}body.lg .links a.cta{padding:6px 12px;margin-left:4px}body.lg .brand small{display:none}body.lg .nav .wrap{padding-left:14px}}",
 ".lg-lens{display:none}",
 "@media (prefers-reduced-motion:reduce){body.lg .lg-lens,body.lg .ddm,body.lg .links.open{transition:none;animation:none}}"
 ].join("\n");
@@ -108,7 +110,7 @@ function mount(){
  if(!nav||!links||document.getElementById("lgRefr")) return;
  if(!document.getElementById("lgcss")){var st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st);}
  var body=document.body; body.classList.add("lg");
- var desk=matchMedia("(min-width:821px)");
+ var desk=matchMedia("(min-width:981px)");
  var ua=navigator.userAgent, chromium=/Chrom(e|ium)\//.test(ua)&&!/Firefox\//.test(ua);
 
  /* edge refraction filter (Chromium only) */

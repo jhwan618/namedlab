@@ -128,7 +128,7 @@ function mount(){
   if(hold>0){hold-=dt;}
   else if(!paused){x+=dt*Math.max(55,W/22);
    if(x>W+40){x=-fw-40;hold=9;cycle++;}}
-  var top=(document.body.classList.contains("lg")&&innerWidth>820)?106:42;
+  var top=(document.body.classList.contains("lg")&&innerWidth>980)?106:42;
   var y=top+Math.sin(x/90)*7;
   fly.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) rotate("+(Math.cos(x/90)*-2.5).toFixed(2)+"deg)";
   fly.style.visibility=hold>0?"hidden":"visible";
