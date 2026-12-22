@@ -72,7 +72,7 @@ function walk(){if(busy||document.hidden)return;if(window.matchMedia&&matchMedia
   wk.classList.toggle("pause",mode!=="w");
   wk.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)";requestAnimationFrame(frame);}
  wk.style.transform="translate3d("+out+"px,0,0)";requestAnimationFrame(frame);}
-function init(){var st=document.createElement("style");st.id="hfcss";st.textContent=CSS;document.head.appendChild(st);strip();join();
+function init(){var st=document.createElement("style");st.id="hfcss";st.textContent=CSS;document.head.appendChild(st);join();
  setTimeout(walk,8000);setInterval(walk,45000);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
