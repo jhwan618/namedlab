@@ -2,7 +2,7 @@
    A: strip standing on the footer · C: Join us welcome row · D: occasional walker */
 (function(){
 "use strict";
-var V="20261222";
+var V="20261223";
 var F=[
  {id:"hani",n:"Hani",ko:"하니",w:168,h:270,hi:"Hi, I'm Hani! 🎀",d:"Smart and positive — the mood maker."},
  {id:"bati",n:"Bati",ko:"바티",w:198,h:289,hi:"I'm Bati. Let's explore! 🧭",d:"Active and adventurous — the leader and the brain."},
@@ -51,20 +51,28 @@ function join(){var pg=document.querySelector('.page[data-page="join"]');if(!pg|
  var sec=document.createElement("section");sec.className="band";
  sec.innerHTML='<div class="wrap hf-join"><div><p class="eyebrow">Say hello</p><h2 class="h-lg">The Hanbat Friends are waiting for you.</h2><p class="hf-t">Hani, Bati, Nani and Uti — Hanbat National University\u2019s own crew — will meet you on campus. Tap one to say hi.<br><span style="font-size:14px">한밭프렌즈 하니·바티·나니·유티가 함께 기다리고 있어요.</span></p></div><div class="hf-row">'+F.map(function(f){return friend(f,window.innerWidth<600?0.34:0.5);}).join("")+'</div></div>';
  var navy=pg.querySelector("section.band.navy");pg.insertBefore(sec,navy||null);bind(sec);}
-/* D: occasional walker */
+/* D: peeks in at the bottom-right corner, walks/hops a little, then goes back out to the right */
 var wk=null,busy=false;
 function walk(){if(busy||document.hidden)return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- var anyModal=document.querySelector(".modal:not([hidden])");if(anyModal)return;
+ if(document.querySelector(".modal:not([hidden])"))return;
  busy=true;var f=F[Math.floor(Math.random()*F.length)],s=window.innerWidth<600?0.17:0.24,W=Math.round(f.w*s);
  if(!wk){wk=document.createElement("div");wk.className="hf-walk";wk.setAttribute("aria-hidden","true");document.body.appendChild(wk);}
  wk.innerHTML='<span class="hf-w">'+img(f,s,"")+'</span>';var el=wk.querySelector(".hf-w");
- var vw=window.innerWidth,ltr=Math.random()<.5,from=ltr?-W-10:vw+10,to=ltr?vw+10:-W-10,dur=Math.max(9000,vw*11),t0=null,paused=0,pStart=0;
- el.addEventListener("click",function(e){e.stopPropagation();if(pStart)return;pStart=performance.now();wk.classList.add("pause");say(el,f);setTimeout(function(){paused+=performance.now()-pStart;pStart=0;wk.classList.remove("pause");},2300);});
- wk.style.transform="translate3d("+from+"px,0,0)";
- function step(ts){if(t0===null)t0=ts;if(pStart){requestAnimationFrame(step);return;}var p=(ts-t0-paused)/dur;if(p>=1){wk.innerHTML="";busy=false;return;}
-  wk.style.transform="translate3d("+(from+(to-from)*p)+"px,0,0)";requestAnimationFrame(step);}
- requestAnimationFrame(step);}
+ var vw=document.documentElement.clientWidth,out=vw+8,home=vw-W-(window.innerWidth<600?18:34),A=home-(window.innerWidth<600?36:70);
+ /* timeline: [type, ms, x0, x1] — w=walk, h=hop, i=idle */
+ var T=[["w",1700,out,home],["i",700],["h",620],["i",500],["w",1100,home,A],["i",600],["h",620],["h",620],["i",500],["w",1200,A,home],["i",900],["w",1600,home,out]];
+ var tot=T.reduce(function(n,x){return n+x[1];},0),t0=null,paused=0,pStart=0,x=out;
+ el.addEventListener("click",function(e){e.stopPropagation();if(pStart)return;pStart=performance.now();wk.classList.add("pause");say(el,f);setTimeout(function(){paused+=performance.now()-pStart;pStart=0;},2300);});
+ function frame(ts){if(t0===null)t0=ts;if(pStart){requestAnimationFrame(frame);return;}
+  var t=ts-t0-paused;if(t>=tot){wk.innerHTML="";busy=false;return;}
+  var acc=0,y=0,mode="i";for(var i=0;i<T.length;i++){var seg=T[i];if(t<acc+seg[1]){var p=(t-acc)/seg[1];mode=seg[0];
+   if(mode==="w"){var e2=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;x=seg[2]+(seg[3]-seg[2])*e2;}
+   else if(mode==="h"){y=-Math.sin(Math.PI*p)*(window.innerWidth<600?14:22);}
+   break;}acc+=seg[1];}
+  wk.classList.toggle("pause",mode!=="w");
+  wk.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)";requestAnimationFrame(frame);}
+ wk.style.transform="translate3d("+out+"px,0,0)";requestAnimationFrame(frame);}
 function init(){var st=document.createElement("style");st.id="hfcss";st.textContent=CSS;document.head.appendChild(st);strip();join();
- setTimeout(walk,9000);setInterval(walk,60000);}
+ setTimeout(walk,8000);setInterval(walk,45000);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
