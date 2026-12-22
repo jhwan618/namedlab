@@ -120,8 +120,8 @@ function join(){var pg=document.querySelector('.page[data-page="join"]');if(!pg|
  '<div class="wg-grid">'+W.map(function(w,i){return '<div class="wg-c'+(i===0?' first':'')+'"><i>0'+(i+1)+'</i><b>'+w[0]+'</b><small>'+w[1]+'</small><span>'+w[2]+'</span></div>';}).join("")+'</div>'+
  '<div class="wg-path">'+P.map(function(p,i){return '<div class="wg-s"><div class="wg-ic">'+ic(i)+'</div><b>'+p[0]+'</b><span>'+p[1]+'</span></div>';}).join("")+'</div>'+
  '<p class="wg-note" style="text-align:center;margin-top:28px">A mini-PI is someone who has planted a seed of their own and seen it through to the forest.</p></div>';
- var hero=pg.querySelector(".sub-hero");hero.parentNode.insertBefore(sec,hero.nextSibling);
- var pos=pg.querySelector(".pos");if(pos){var ps=pos.closest("section");if(ps)ps.style.paddingTop="";}}
+ var pos=pg.querySelector(".pos"),after=(pos&&pos.closest("section"))||pg.querySelector(".sub-hero");after.parentNode.insertBefore(sec,after.nextSibling);
+ var ben=pg.querySelector(".benefits");if(ben){var bs=ben.closest("section");if(bs)bs.classList.add("alt");}}
 
 function init(){if(!document.getElementById("labcss")){var st=document.createElement("style");st.id="labcss";st.textContent=CSS;document.head.appendChild(st);}research();join();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();

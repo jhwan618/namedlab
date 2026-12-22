@@ -48,7 +48,7 @@ function strip(){var ft=document.querySelector("footer");if(!ft||document.queryS
  d.innerHTML='<span class="hf-cap">Hanbat Friends</span>'+F.map(function(f){return friend(f,s);}).join("");
  ft.parentNode.insertBefore(d,ft);bind(d);}
 function join(){var pg=document.querySelector('.page[data-page="join"]');if(!pg||pg.querySelector(".hf-join"))return;
- var sec=document.createElement("section");sec.className="band alt";
+ var sec=document.createElement("section");sec.className="band";
  sec.innerHTML='<div class="wrap hf-join"><div><p class="eyebrow">Say hello</p><h2 class="h-lg">The Hanbat Friends are waiting for you.</h2><p class="hf-t">Hani, Bati, Nani and Uti — Hanbat National University\u2019s own crew — will meet you on campus. Tap one to say hi.<br><span style="font-size:14px">한밭프렌즈 하니·바티·나니·유티가 함께 기다리고 있어요.</span></p></div><div class="hf-row">'+F.map(function(f){return friend(f,window.innerWidth<600?0.34:0.5);}).join("")+'</div></div>';
  var navy=pg.querySelector("section.band.navy");pg.insertBefore(sec,navy||null);bind(sec);}
 /* D: peeks in at the bottom-right corner, walks/hops a little, then goes back out to the right */
