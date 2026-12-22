@@ -110,7 +110,7 @@ function ic(k){var c='stroke="#0f4fa8" stroke-width="1.8" fill="none" stroke-lin
  return '<svg width="34" height="30" viewBox="0 0 34 30"><circle cx="9" cy="12" r="5" '+c+'/><circle cx="25" cy="12" r="5" '+c+'/><circle cx="17" cy="9" r="6" '+c+'/><path d="M9 17v9M25 17v9M17 15v11M4 26h26" '+c+'/></svg>';}
 
 function join(){var pg=document.querySelector('.page[data-page="join"]');if(!pg||pg.querySelector(".wg-sec"))return;
- var sec=document.createElement("section");sec.className="band alt wg-sec";
+ var sec=document.createElement("section");sec.className="band wg-sec";
  var W=[["Never breaks","Grit · persistence · resilience","Faces any problem without wearing out or giving up, and gets back up after a fall."],
         ["Grows with others","Respect · positive influence","Values other people and what they care about, stays considerate, and finds their own motivation to keep improving."],
         ["Mini-PI engineer","Big picture · detailed design","Sees the whole picture from A to Z and designs the details — someone who keeps both the parts and the flow in view."],
@@ -120,8 +120,8 @@ function join(){var pg=document.querySelector('.page[data-page="join"]');if(!pg|
  '<div class="wg-grid">'+W.map(function(w,i){return '<div class="wg-c'+(i===0?' first':'')+'"><i>0'+(i+1)+'</i><b>'+w[0]+'</b><small>'+w[1]+'</small><span>'+w[2]+'</span></div>';}).join("")+'</div>'+
  '<div class="wg-path">'+P.map(function(p,i){return '<div class="wg-s"><div class="wg-ic">'+ic(i)+'</div><b>'+p[0]+'</b><span>'+p[1]+'</span></div>';}).join("")+'</div>'+
  '<p class="wg-note" style="text-align:center;margin-top:28px">A mini-PI is someone who has planted a seed of their own and seen it through to the forest.</p></div>';
- var ben=pg.querySelector(".benefits");var after=ben?ben.closest("section"):pg.querySelector(".sub-hero");
- after.parentNode.insertBefore(sec,after.nextSibling);}
+ var hero=pg.querySelector(".sub-hero");hero.parentNode.insertBefore(sec,hero.nextSibling);
+ var pos=pg.querySelector(".pos");if(pos){var ps=pos.closest("section");if(ps)ps.style.paddingTop="";}}
 
 function init(){if(!document.getElementById("labcss")){var st=document.createElement("style");st.id="labcss";st.textContent=CSS;document.head.appendChild(st);}research();join();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
