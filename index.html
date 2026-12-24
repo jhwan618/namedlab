@@ -1113,7 +1113,9 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
 // Photos and figures load from the current Wix media library when this page is hosted on the open web.
 // Inside a sandboxed preview they are blocked, and the designed placeholders show instead.
 const REMOTE_IMAGES = true;
-const wix = (id,w,h) => w ? `https://static.wixstatic.com/media/${id}/v1/fill/w_${w},h_${h},al_c,q_85/${id}` : `https://static.wixstatic.com/media/${id}`;
+// images moved off Wix into this repository: wx_<first 16 hex of the old media id>
+const WXPNG = new Set(["0114e5a6cdc84f62", "20d75ba835a84ed7", "24a8f108b38f4146", "3e2da6df4fbb45c2", "9545eeea58434b1c", "f88eeddfbf5c4793"]);
+const wix = id => { const h=String(id).slice(7,23); return "wx_"+h+(WXPNG.has(h)?".png":".webp"); };
 
 /* ---------- data ---------- */
 const PUBS = [
@@ -1546,7 +1548,7 @@ $$(".chip").forEach(c=>c.addEventListener("click",()=>{pf=c.dataset.f;PG.pubs=1;
 function figCands(p){
   if(okId(p.fig)) return [blobSrc(p.fig)];
   const w=REMOTE_IMAGES&&/^1fcfb8_[0-9a-f]{32}~mv2\.(png|jpg|jpeg|avif|webp)$/.test(p.wfig||"")?p.wfig:"";
-  return w?[`https://static.wixstatic.com/media/${w}/v1/fit/w_1400,h_1400,q_85/${w}`,wix(w)]:[];   // a lighter rendition first, the original as fallback
+  return w?[wix(w)]:[];   // a lighter rendition first, the original as fallback
 }
 function figUrl(p){
   const key=p.id+"|"+(p.fig||p.wfig||"");
