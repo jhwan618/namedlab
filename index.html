@@ -112,6 +112,10 @@ p{margin:0}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 30% 45%,rgba(10,32,64,.86) 0%,rgba(10,32,64,.35) 60%,rgba(10,32,64,0) 100%);pointer-events:none}
 .hero .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:104px;display:flex;flex-direction:column;gap:26px}
 .hero .lead{color:#d3def0;max-width:40ch}
+.hero .lead.kw{max-width:760px;font-size:clamp(16px,1.4vw,19px);line-height:1.65;overflow:hidden}
+.lead.kw .kwi{display:flex;flex-wrap:wrap;margin-left:-25px}
+.lead.kw .kwi>span{white-space:nowrap;display:inline-flex;align-items:center}
+.lead.kw .kwi>span::before{content:"";width:3px;height:3px;border-radius:50%;background:#7fc1ff;margin:0 11px}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 .hero .aff{margin-top:36px;font-size:14px;color:#9fb4d3;letter-spacing:.02em}
 .sub-hero{background:var(--bg-alt);padding:88px 0 72px}
@@ -753,7 +757,7 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
       <div class="head row">
         <div style="display:flex;flex-direction:column;gap:14px">
           <p class="eyebrow">Research fields</p>
-          <h2 class="h-lg">From a single fiber<br>to a wearable system.</h2>
+          <h2 class="h-lg">Four fields,<br>one root.</h2>
         </div>
         <a class="more" href="#research">All research</a>
       </div>
@@ -1486,7 +1490,7 @@ function renderBanners(){
       const w=document.createElement("div"); w.innerHTML=`<button class="adm ebtn" data-edit="banners:${id}" style="margin:0">배너 편집</button>`; sec.querySelector(".wrap").appendChild(w);
     }
     const h=sec.querySelector("h1"), l=sec.querySelector(".lead");
-    if(h) h.innerHTML=esc(d.t||"").replace(/\n/g,"<br>"); if(l) l.textContent=d.b||"";
+    if(h) h.innerHTML=esc(d.t||"").replace(/\n/g,"<br>"); if(l){ const kw=id==="home"?String(d.b||"").split(/\s*·\s*/).filter(Boolean):[]; l.classList.toggle("kw",kw.length>1); if(kw.length>1) l.innerHTML="<span class=\"kwi\">"+kw.map(x=>`<span>${esc(x)}</span>`).join(" ")+"</span>"; else l.textContent=d.b||""; }
     const has=okId(d.bg), key=(has?d.bg:"")+"|"+(d.bgt||""), bg=sec.querySelector(".bn-bg");
     if(bg.dataset.key===key) return;                       // keep a playing video across re-renders
     bg.dataset.key=key; bg.innerHTML=""; sec.classList.toggle("has-bg",has); if(!has) return;
