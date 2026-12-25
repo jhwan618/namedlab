@@ -695,6 +695,56 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
 .nav .wrap{display:flex;align-items:center}
 @media (min-width:981px){.th-btn{order:3}.nav .links{margin-left:auto}}
 @media (max-width:980px){.th-btn{margin-left:auto;margin-right:2px}}
+
+/* ===== publications v2 ===== */
+.pnum{display:grid;grid-template-columns:repeat(3,auto) minmax(250px,1fr);gap:24px clamp(28px,4.6vw,64px);align-items:end}
+.pnum b{display:block;font-size:clamp(48px,5.6vw,76px);line-height:1;letter-spacing:-.04em;font-weight:700;font-variant-numeric:tabular-nums}
+.pnum>div>span{display:block;margin-top:12px;font-size:15px;line-height:1.35;color:var(--muted)}
+.pbar{justify-self:end;width:100%;max-width:300px}
+.pbar .ybars{height:92px;gap:5px;padding:0}
+.pbar .ybar .yl{font-size:12px}.pbar .ybar .yv{font-size:12px}
+.pbar .gs{display:block;margin-top:36px;text-align:right;font-size:14px;font-weight:500}
+#pubTop{padding-bottom:56px;margin-bottom:48px;border-bottom:1px solid var(--line)}
+.pmeta{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px;flex-wrap:wrap}
+.pmeta .mk{margin-left:auto;font-size:13px;color:var(--muted)}
+.ptg{align-items:center}.ptg button{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:none;font:600 13px/1 var(--font);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.ptg button::after{content:"";width:6px;height:6px;border-right:1.8px solid;border-bottom:1.8px solid;transform:translateY(-2px) rotate(45deg);transition:transform .3s ease}
+.ptg button[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+.ptg button:hover{color:var(--blue);border-color:var(--blue)}
+.pcv{min-height:0;overflow:hidden}
+.pcv img{width:min(340px,100%);margin:20px 0 6px;border-radius:4px;box-shadow:0 10px 28px rgba(10,32,64,.2)}
+.page[data-page=covers] #covers:not(:empty){margin:0;padding:0;border:0}
+.page[data-page=covers] .covgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:48px 32px}
+.page[data-page=covers] .covimg{border-radius:5px}
+.page[data-page=covers] .covcap{font-size:16px;margin-top:8px;gap:4px}
+.page[data-page=covers] .covcap small{font-size:14px}
+.page[data-page=covers] .covcap em{font-style:normal;font-weight:400;font-size:14px;line-height:1.45;color:var(--muted);margin-top:4px}
+.covfan{position:relative;height:330px}
+.covfan img{position:absolute;left:50%;top:50%;width:178px;aspect-ratio:3/4;object-fit:cover;border-radius:4px;box-shadow:0 14px 34px rgba(10,32,64,.26);transform:translate(-50%,-50%) translateX(calc(var(--k)*72px)) translateY(calc(var(--k)*var(--k)*9px)) rotate(calc(var(--k)*6deg))}
+@media (max-width:820px){.covfan{height:240px}.covfan img{width:124px;transform:translate(-50%,-50%) translateX(calc(var(--k)*52px)) translateY(calc(var(--k)*var(--k)*6px)) rotate(calc(var(--k)*6deg))}
+ .page[data-page=covers] .covgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px}.page[data-page=covers] .covcap{font-size:14px}.page[data-page=covers] .covcap small,.page[data-page=covers] .covcap em{font-size:13px}
+ #pubTop{padding-bottom:40px;margin-bottom:36px}}
+.prow{display:grid;grid-template-columns:40px minmax(0,1fr) 184px;gap:0 24px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.prow .no{font-size:17px;font-weight:700;line-height:1.4;color:var(--blue);font-variant-numeric:tabular-nums}
+.prow .pj{font-size:15px;color:var(--muted)}
+.prow .pj b{color:var(--ink);font-weight:600}
+.prow .t{display:block;margin-top:7px;font-size:20px;font-weight:600;line-height:1.32;letter-spacing:-.014em;color:var(--ink)}
+.prow a.t:hover{color:var(--blue);text-decoration:none}
+.prow .a{margin-top:9px;font-size:14px;line-height:1.5;color:var(--muted)}
+.prow .a b{color:var(--ink);font-weight:600}
+.ptg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:11px;font-size:14px;font-weight:600;color:var(--blue)}
+.ptg .cv{color:var(--ink)}
+.pth{padding:0;border:1px solid var(--line);border-radius:6px;background:#fff;aspect-ratio:16/10;overflow:hidden;cursor:pointer;width:100%}
+.pth img{width:100%;height:100%;object-fit:contain;padding:5px;transition:transform .3s ease}
+.pth:hover{border-color:var(--blue)}.pth:hover img{transform:scale(1.04)}
+.prow>.figc{grid-column:2/4}
+@media (max-width:820px){
+ .pnum{grid-template-columns:repeat(3,1fr);gap:32px 14px;align-items:start}.pnum b{font-size:42px}.pnum>div>span{font-size:14px;margin-top:8px}
+ .pbar{grid-column:1/-1;max-width:none;justify-self:stretch}
+ .prow{grid-template-columns:minmax(0,1fr) 104px;gap:0 16px;padding:24px 0}
+ .prow .no{grid-column:1/-1;font-size:15px;margin-bottom:4px}.prow .no::before{content:"No. "}.prow .t{font-size:17px}.prow .a{font-size:13px}.prow>.figc{grid-column:1/-1}
+ .pth{aspect-ratio:1/1}.prow>.nofig{display:none}.prow.nf{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body class="lg">
@@ -712,7 +762,7 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
       </div>
       <div class="dd">
         <a href="#publications" data-group="pubs" aria-haspopup="true">Publications</a>
-        <div class="ddm"><a href="#publications">International Journals</a><a href="#patents">Patents</a></div>
+        <div class="ddm"><a href="#publications">International Journals</a><a href="#covers">Journal Covers</a><a href="#patents">Patents</a></div>
       </div>
       <a href="#news">News</a>
       <a href="#gallery">Gallery</a>
@@ -966,7 +1016,7 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
   </section>
   <section class="band" style="padding-top:56px">
     <div class="wrap">
-      <div id="covers"></div>
+      <div id="pubTop"></div>
       <div class="tools">
         <button class="chip" data-f="all" aria-pressed="true">All</button>
         <button class="chip" data-f="first" aria-pressed="false">First/Corresponding</button>
@@ -976,12 +1026,24 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
         <button class="adm ebtn" data-add="pubs" style="margin:0">＋ 논문 추가</button>
         <button class="adm ebtn" id="hiBtn" type="button" style="margin:0">고임팩트 저널 설정</button>
       </div>
-      <p class="count" id="pubCount"></p>
+      <div class="pmeta"><p class="count" id="pubCount"></p><p class="mk">† co-first author · * corresponding author</p></div>
       <div id="pubList"></div>
       <nav class="pager" id="pubPager" aria-label="Publication pages" hidden></nav>
-      <div id="pubStats"></div>
     </div>
   </section>
+</div>
+
+<!-- ================= COVERS ================= -->
+<div class="page" data-page="covers">
+  <section class="sub-hero ill-on">
+    <div class="wrap">
+      <div class="ill-txt"><p class="eyebrow">Publications</p>
+      <h1 class="h-xl" style="font-size:clamp(40px,6vw,72px)">Journal covers.</h1>
+      <p class="lead" style="max-width:56ch"></p></div>
+      <div class="covfan" id="covFan" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="band" style="padding-top:64px"><div class="wrap"><div id="covers"></div></div></section>
 </div>
 
 <!-- ================= PATENTS ================= -->
@@ -1335,7 +1397,8 @@ const BASE = {
     {id:"pi",t:"Principal investigator.",b:"The professor who leads NAMED Lab."},
     {id:"researchers",t:"Our team.",b:"The researchers and interns of NAMED Lab."},
     {id:"alumni",t:"Alumni.",b:"Former members of NAMED Lab and where they are now."},
-    {id:"publications",t:"International journals.",b:"† co-first author  ·  * corresponding author"},
+    {id:"publications",t:"International journals.",b:""},
+    {id:"covers",t:"Journal covers.",b:"Cover art from our published work."},
     {id:"patents",t:"Patents.",b:"Registered and filed patents."},
     {id:"news",t:"Lab news.",b:"Awards, papers, and announcements."},
     {id:"gallery",t:"Life at NAMED Lab.",b:"Conferences, seminars, and everyday moments."},
@@ -1427,21 +1490,26 @@ function renderPubStats(all){
   const max=Math.max(...rows.map(r=>r.n),1);
   const sc=eff("site").find(x=>x.id==="scholar")||{}, num=v=>v===""||v==null||isNaN(Number(v))?"":Number(v).toLocaleString("en-US");
   const mets=[["Citations",num(sc.c)],["h-index",num(sc.h)],["i10-index",num(sc.i10)]].filter(m=>m[1]!=="");
-  $("#pubStats").innerHTML=`<div class="pstats"><figure class="ychart" role="group" aria-label="Papers published per year, ${y0} to ${y1}">
-    <figcaption><h2 class="h-md">Publications by year</h2><span class="count">${all.length} papers, ${y0}–${y1}</span></figcaption>
-    <div class="ybars">${rows.map(r=>`<div class="ybar" tabindex="0" aria-label="${r.y}: ${r.n} papers"><span class="yv">${r.n||""}</span><span class="yb" style="height:${r.n?Math.max(4,Math.round(r.n/max*132)):0}px"></span><span class="yl">${r.y}</span><span class="ytip"><b>${r.y}</b> · ${r.n} paper${r.n===1?"":"s"}<br>First/Corresponding ${r.f} · Covers ${r.c}</span></div>`).join("")}</div>
-  </figure>
-  <div class="gsch"><h2 class="h-md">Citations</h2>${mets.length?`<div class="gmets">${mets.map(m=>`<div><b>${m[1]}</b><span>${m[0]}</span></div>`).join("")}</div>`:`<p class="count">Citation metrics are on the Google Scholar profile.</p>`}
-    <p class="count">${mets.length&&sc.d?`Google Scholar, as of ${esc(sc.d)} · `:""}<a href="https://scholar.google.com/citations?user=2qTNl5wAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar profile ›</a></p>
-    <div><button class="adm ebtn" data-edit="scholar" style="margin:0">인용 지표 입력</button></div></div></div>`;
+  const first=all.filter(p=>p.f||/J\.-H\. Ha†?\*/.test(p.a||"")).length, cn=all.filter(p=>p.c).length;
+  $("#pubTop").innerHTML=`<div class="pnum"><div><b>${all.length}</b><span>Journal papers</span></div><div><b>${first}</b><span>First/Corresponding author</span></div><div><b>${cn}</b><span>Journal covers</span></div>
+   <div class="pbar"><div class="ybars" role="group" aria-label="Papers per year, ${y0} to ${y1}">${rows.map(r=>`<div class="ybar" tabindex="0" aria-label="${r.y}: ${r.n} papers"><span class="yv">${r.n}</span><span class="yb" style="height:${Math.max(3,Math.round(r.n/max*52))}px"></span><span class="yl">’${String(r.y).slice(2)}</span></div>`).join("")}</div><a class="gs" href="https://scholar.google.com/citations?user=2qTNl5wAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ›</a></div></div>`;
+  $$("[data-page=publications] .chip[data-f]").forEach(c=>{ const n={all:all.length,first,cover:cn}[c.dataset.f], L={all:"All",first:"First/Corresponding",cover:"Covers"}[c.dataset.f]; if(n!==undefined) c.textContent=`${L} ${n}`; });
 }
+const roleOf=p=>{ const a=String(p.a||""), r=[]; if(/J\.-H\. Ha\*?†/.test(a)) r.push("Co-first author"); else if(/^J\.-H\. Ha/.test(a)) r.push("First author"); if(/J\.-H\. Ha†?\*/.test(a)) r.push("Corresponding author"); return r; };
+function pubRow2(p,num){
+  const link=paperLink(p)||findLink(p), fig=okId(p.fig)||p.wfig, src=fig?figCands(p)[0]:"", R=roleOf(p), cv=p.c?covSrc(p,600,800):"";
+  return `<div class="prow${src?"":" nf"}"><div class="no">${num}</div><div><div class="pj"><b>${esc(p.j)}</b> · ${esc(p.y)}${p.v&&p.v!=="accepted"?" · "+esc(p.v):""}</div><a class="t" href="${esc(link)}" target="_blank" rel="noopener">${esc(p.t)}</a><div class="a">${me(p.a)}</div>${R.length||p.c?`<div class="ptg">${R.map(x=>`<span>${x}</span>`).join("")}${p.c?cv?`<button type="button" class="cvb" aria-expanded="false">${esc(p.c)}</button>`:`<span class="cv">${esc(p.c)}</span>`:""}</div>`:""}${cv?`<div class="figc cvx"><div class="pcv" data-cv="${esc(cv)}" data-alt="${esc(p.j)} ${esc(p.c)}"></div></div>`:""}<button class="adm ebtn" data-edit="pubs:${esc(p.id)}">편집</button></div>${src?`<button type="button" class="pth" data-th="${esc(p.id)}" aria-expanded="false" aria-label="Show figure: ${esc(p.t)}"><img src="${esc(src)}" alt="" loading="lazy"></button><div class="figc"><div class="figp" data-pid="${esc(p.id)}" data-title="${esc(p.t)}"></div></div>`:`<div class="nofig"></div>`}</div>`;
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".pth"); if(!b) return; const c=b.nextElementSibling, o=!c.classList.contains("open"); c.classList.toggle("open",o); b.setAttribute("aria-expanded",o); if(o) loadFig($(".figp",c)); });
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".cvb"); if(!b) return; const c=b.closest(".prow").querySelector(".cvx"), o=!c.classList.contains("open"), k=c.firstElementChild; if(o&&!k.firstChild){ const im=new Image(); im.alt=k.dataset.alt; im.src=k.dataset.cv; k.appendChild(im); } c.classList.toggle("open",o); b.setAttribute("aria-expanded",o); });
 let pf="all";
 function renderPubs(){
   readHi();
   const all=eff("pubs").map(p=>({...p,y:Number(p.y)||0,n:BASEN.has(p.id)?BASEN.get(p.id):(Number(p.n)||0)})).sort((a,b)=>(b.y-a.y)||(b.n-a.n));
   const cov=all.filter(p=>p.c);
-  $("#covers").innerHTML=cov.length?`<div class="covhead"><h2 class="h-md">Journal covers</h2><span class="count">${cov.length} cover features</span><span class="adm count">카드 아래 버튼으로 커버 이미지를 올립니다. 새 커버 논문은 논문 편집의 ‘커버 선정’ 칸을 채우면 여기에 나타납니다.</span></div><div class="covgrid">${cov.map(p=>`<div class="covwrap"><button class="cov" data-view="cover:${esc(p.id)}" aria-label="${esc(p.j)} ${esc(p.c)}, ${esc(p.y)}"><span class="covimg" data-src="${esc(covSrc(p,480,640))}"><span class="covph"><b>${esc(p.j)}</b><small>${esc(p.c)}</small></span></span><span class="covcap"><i${jStyle(p)}>${esc(p.j)}</i><small>${esc(p.y)} · ${esc(p.c)}</small></span></button><button class="adm ebtn" data-edit="pubs:${esc(p.id)}" data-focus="f_file2" style="margin:0">${okId(p.cov)?"커버 교체":"＋ 커버 이미지"}</button></div>`).join("")}</div>`:"";
+  $("#covers").innerHTML=cov.length?`<div class="covhead adm"><span class="adm count">카드 아래 버튼으로 커버 이미지를 올립니다. 새 커버 논문은 논문 편집의 ‘커버 선정’ 칸을 채우면 여기에 나타납니다.</span></div><div class="covgrid">${cov.map(p=>`<div class="covwrap"><button class="cov" data-view="cover:${esc(p.id)}" aria-label="${esc(p.j)} ${esc(p.c)}, ${esc(p.y)}"><span class="covimg" data-src="${esc(covSrc(p,480,640))}"><span class="covph"><b>${esc(p.j)}</b><small>${esc(p.c)}</small></span></span><span class="covcap"><i${jStyle(p)}>${esc(p.j)}</i><small>${esc(p.y)} · ${esc(p.c)}</small><em>${esc(p.t)}</em></span></button><button class="adm ebtn" data-edit="pubs:${esc(p.id)}" data-focus="f_file2" style="margin:0">${okId(p.cov)?"커버 교체":"＋ 커버 이미지"}</button></div>`).join("")}</div>`:"";
   $$("#covers .covimg").forEach(b=>attachImg(b,b.dataset.src));
+  $("#covFan").innerHTML=cov.filter(p=>covSrc(p,480,640)).slice(0,5).map((p,i)=>`<img src="${esc(covSrc(p,480,640))}" alt="" style="--k:${i-2};z-index:${5-Math.abs(i-2)}">`).join("");
   renderPubStats(all);
   const cat=all.filter(p=>pf==="all"||(pf==="first"&&(p.f||/J\.-H\. Ha†?\*/.test(p.a||"")))||(pf==="cover"&&p.c));
   const nums=new Map(); [...cat].reverse().forEach((p,i)=>nums.set(p.id,i+1));   // numbered within the selected category, oldest = No. 1
@@ -1450,7 +1518,7 @@ function renderPubs(){
   const page=paged("pubs",list), from=(PG.pubs-1)*PSIZE.pubs;
   $("#pubCount").textContent=list.length?`Showing ${from+1}–${from+page.length} of ${list.length} papers${list.length<cat.length?` (${cat.length} in this category)`:""}`:"No papers match. Try a different search term or filter.";
   let h="",yr=null;
-  for(const p of page){ if(p.y!==yr){ if(yr!==null) h+="</div>"; yr=p.y; h+=`<h2 class="yr">${yr}</h2><div class="rows">`; } h+=pubRow(p,nums.get(p.id)); }
+  for(const p of page){ if(p.y!==yr){ if(yr!==null) h+="</div>"; yr=p.y; h+=`<h2 class="yr">${yr}</h2><div class="rows">`; } h+=pubRow2(p,nums.get(p.id)); }
   $("#pubList").innerHTML=h+(yr!==null?"</div>":"");
   afterPubRender(page);
 }
@@ -1490,7 +1558,7 @@ function renderBanners(){
       const w=document.createElement("div"); w.innerHTML=`<button class="adm ebtn" data-edit="banners:${id}" style="margin:0">배너 편집</button>`; sec.querySelector(".wrap").appendChild(w);
     }
     const h=sec.querySelector("h1"), l=sec.querySelector(".lead");
-    if(h) h.innerHTML=esc(d.t||"").replace(/\n/g,"<br>"); if(l){ const kw=id==="home"?String(d.b||"").split(/\s*·\s*/).filter(Boolean):[]; l.classList.toggle("kw",kw.length>1); if(kw.length>1) l.innerHTML="<span class=\"kwi\">"+kw.map(x=>`<span>${esc(x)}</span>`).join(" ")+"</span>"; else l.textContent=d.b||""; }
+    if(h) h.innerHTML=esc(d.t||"").replace(/\n/g,"<br>"); if(l){ const kw=id==="home"?String(d.b||"").split(/\s*·\s*/).filter(Boolean):[]; l.classList.toggle("kw",kw.length>1); if(kw.length>1) l.innerHTML="<span class=\"kwi\">"+kw.map(x=>`<span>${esc(x)}</span>`).join(" ")+"</span>"; else l.textContent=d.b||""; l.hidden=!l.textContent; }
     const has=okId(d.bg), key=(has?d.bg:"")+"|"+(d.bgt||""), bg=sec.querySelector(".bn-bg");
     if(bg.dataset.key===key) return;                       // keep a playing video across re-renders
     bg.dataset.key=key; bg.innerHTML=""; sec.classList.toggle("has-bg",has); if(!has) return;
@@ -1904,7 +1972,7 @@ const hero=(()=>{
 })();
 
 /* ---------- routing ---------- */
-const PAGES=["home","research","pi","researchers","alumni","publications","patents","news","gallery","join"], GROUPS={people:["pi","researchers","alumni"],pubs:["publications","patents"]};
+const PAGES=["home","research","pi","researchers","alumni","publications","covers","patents","news","gallery","join"], GROUPS={people:["pi","researchers","alumni"],pubs:["publications","covers","patents"]};
 function route(first){
   const hsh=location.hash.slice(1), id=hsh==="people"?"pi":PAGES.includes(hsh)?hsh:"home";
   $$(".page").forEach(p=>p.classList.toggle("on",p.dataset.page===id));
@@ -1941,7 +2009,7 @@ $$(".dd>a").forEach(a=>a.addEventListener("click",e=>{
 let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{drawAllArt();if($('.page.on').dataset.page==="home")hero.start();},150);});
 route(true);
 </script>
-<script src="banners.js?v=20261204"></script>
+<script src="banners.js?v=20261225"></script>
 <script src="members.js?v=20261223"></script>
 <script src="xmas.js?v=20261211"></script>
 <script src="glass.js?v=20261211c"></script>
