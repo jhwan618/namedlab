@@ -845,7 +845,7 @@ footer .fspd{height:46px;width:auto}
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#home"><img id="logo" alt="" style="display:none"><img class="lgd" src="logo-spider-dark.svg" alt=""><span>NAMED Lab <small>HBNU</small></span></a>
+    <a class="brand" href="#home"><img id="logo" alt="" style="display:none"><img class="lgd" src="logo-spider-dark.svg?v=2" alt=""><span>NAMED Lab <small>HBNU</small></span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="links" id="links">
       <a href="#home">Home</a>
@@ -1242,7 +1242,7 @@ footer .fspd{height:46px;width:auto}
 <footer>
   <div class="wrap fgrid">
     <div class="fbrand">
-      <a class="flogo" href="#home"><img class="fspd" src="logo-spider-dark.svg" alt=""><span>NAMED Lab</span></a>
+      <a class="flogo" href="#home"><img class="fspd" src="logo-spider-dark.svg?v=2" alt=""><span>NAMED Lab</span></a>
       <p>Nano Advanced Manufacturing and Engineering Devices Laboratory<br>Department of Mechanical Engineering, Hanbat National University</p>
     </div>
     <div class="fcol">
@@ -1773,7 +1773,7 @@ function afterPubRender(page){
   const run=()=>page.forEach(p=>{ if(okId(p.fig)||p.wfig) figUrl(p); });
   (window.requestIdleCallback||(f=>setTimeout(f,300)))(run);
 }
-if(REMOTE_IMAGES){const lg=$("#logo");lg.onload=()=>lg.style.display="block";lg.onerror=()=>lg.remove();lg.src="logo-spider.svg";}
+if(REMOTE_IMAGES){const lg=$("#logo");lg.onload=()=>lg.style.display="block";lg.onerror=()=>lg.remove();lg.src="logo-spider.svg?v=2";}
 
 /* ---------- admin mode (owner and editors only) ---------- */
 const FORMS={
