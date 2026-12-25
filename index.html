@@ -1485,11 +1485,15 @@ const me = s => esc(s).replace(/J\.-H\. Ha(†?)/g,"<b>J.-H. Ha$1</b>").replace(
 const safeUrl = u => /^https?:\/\//i.test(String(u||"")) ? String(u) : "";
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const figKey = p => p.y+"-"+p.t.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).slice(0,4).join("-");
+// Pictures load only when their box comes near the screen, so a page never downloads the photos of the other pages.
+const imgIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; imgIO.unobserve(e.target); const f=e.target._load; e.target._load=null; if(f) f(); }),{rootMargin:"700px 0px"}):null;
 function attachImg(box,src,alt){
   if(!src) return;
-  const im=new Image(); im.alt=alt||"";
-  im.onload=()=>box.classList.add("ok"); im.onerror=()=>im.remove();
-  im.src=src; box.appendChild(im);
+  const go=()=>{ const im=new Image(); im.alt=alt||"";
+    im.onload=()=>box.classList.add("ok"); im.onerror=()=>im.remove();
+    im.src=src; box.appendChild(im); };
+  if(!imgIO) return go();
+  imgIO.unobserve(box); box._load=go; imgIO.observe(box);
 }
 // An uploaded image (asset id) wins; otherwise the legacy Wix image; otherwise the placeholder.
 // Uploaded images: inside Claude they are served at /_blob/<id>; in the exported file they are baked in as data URIs.
@@ -1633,7 +1637,7 @@ function renderPubs(){
   const cov=all.filter(p=>p.c);
   $("#covers").innerHTML=cov.length?`<div class="covhead adm"><span class="adm count">카드 아래 버튼으로 커버 이미지를 올립니다. 새 커버 논문은 논문 편집의 ‘커버 선정’ 칸을 채우면 여기에 나타납니다.</span></div><div class="covgrid">${cov.map(p=>`<div class="covwrap"><button class="cov" data-view="cover:${esc(p.id)}" aria-label="${esc(p.j)} ${esc(p.c)}, ${esc(p.y)}"><span class="covimg" data-src="${esc(covSrc(p,480,640))}"><span class="covph"><b>${esc(p.j)}</b><small>${esc(p.c)}</small></span></span><span class="covcap"><i${jStyle(p)}>${esc(p.j)}</i><small>${esc(p.y)} · ${esc(p.c)}</small><em>${esc(p.t)}</em></span></button><button class="adm ebtn" data-edit="pubs:${esc(p.id)}" data-focus="f_file2" style="margin:0">${okId(p.cov)?"커버 교체":"＋ 커버 이미지"}</button></div>`).join("")}</div>`:"";
   $$("#covers .covimg").forEach(b=>attachImg(b,b.dataset.src));
-  $("#covFan").innerHTML=cov.filter(p=>covSrc(p,480,640)).slice(0,5).map((p,i)=>`<img src="${esc(covSrc(p,480,640))}" alt="" style="--k:${i-2};z-index:${5-Math.abs(i-2)}">`).join("");
+  $("#covFan").innerHTML=cov.filter(p=>covSrc(p,480,640)).slice(0,5).map((p,i)=>`<img src="${esc(covSrc(p,480,640))}" alt="" loading="lazy" style="--k:${i-2};z-index:${5-Math.abs(i-2)}">`).join("");
   renderPubStats(all);
   const cat=all.filter(p=>pf==="all"||(pf==="first"&&(p.f||/J\.-H\. Ha†?\*/.test(p.a||"")))||(pf==="cover"&&p.c));
   const nums=new Map(); [...cat].reverse().forEach((p,i)=>nums.set(p.id,i+1));   // numbered within the selected category, oldest = No. 1
@@ -1798,7 +1802,12 @@ $("#pubList").addEventListener("click",e=>{
 });
 function afterPubRender(page){
   $$("#pubList .figc.open .figp").forEach(loadFig);
-  const run=()=>page.forEach(p=>{ if(okId(p.fig)||p.wfig) figUrl(p); });
+  figPage=page; preFigs();
+}
+var figPage;
+function preFigs(){
+  if(!figPage||($(".page.on")||{dataset:{}}).dataset.page!=="publications") return;
+  const page=figPage, run=()=>page.forEach(p=>{ if(okId(p.fig)||p.wfig) figUrl(p); });
   (window.requestIdleCallback||(f=>setTimeout(f,300)))(run);
 }
 if(REMOTE_IMAGES){const lg=$("#logo");lg.onload=()=>lg.style.display="block";lg.onerror=()=>lg.remove();lg.src="logo-spider.svg?v=2";}
@@ -2132,7 +2141,7 @@ function route(first){
   setMenu(false);
   if(first!==true && Object.keys(PG).some(k=>PG[k]!==1)){ const ch=Object.keys(PG).filter(k=>PG[k]!==1); ch.forEach(k=>PG[k]=1); if(ch.includes("pubs")) renderPubs(); if(ch.includes("patents")) renderPatents(); if(ch.includes("news")||ch.includes("gallery")) renderAll(); }
   if(first!==true) window.scrollTo({top:0,left:0,behavior:"instant"});
-  drawAllArt(); id==="home"?hero.start():hero.stop();
+  drawAllArt(); id==="home"?hero.start():hero.stop(); if(id==="publications") preFigs();
 }
 window.addEventListener("hashchange",route);
 const isMobileNav=()=>matchMedia("(max-width:980px)").matches;
