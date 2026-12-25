@@ -833,13 +833,19 @@ html[data-theme=dark] #partners .ptl b{color:#33415a}
  .prow .no{grid-column:1/-1;font-size:15px;margin-bottom:4px}.prow .no::before{content:"No. "}.prow .t{font-size:17px}.prow .a{font-size:13px}.prow>.figc{grid-column:1/-1}
  .pth{aspect-ratio:1/1}.prow>.nofig{display:none}.prow.nf{grid-template-columns:minmax(0,1fr)}
 }
+/* spider logo: light and dark versions */
+.nav .brand img{height:38px;width:auto}
+.nav .brand .lgd{display:none}
+body.lg .nav.dark .brand #logo,html[data-theme=dark] .nav .brand #logo{display:none!important}
+body.lg .nav.dark .brand .lgd,html[data-theme=dark] .nav .brand .lgd{display:block}
+footer .fspd{height:46px;width:auto}
 </style>
 </head>
 <body class="lg">
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#home"><img id="logo" alt="" style="display:none"><span>NAMED Lab <small>HBNU</small></span></a>
+    <a class="brand" href="#home"><img id="logo" alt="" style="display:none"><img class="lgd" src="logo-spider-dark.svg" alt=""><span>NAMED Lab <small>HBNU</small></span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="links" id="links">
       <a href="#home">Home</a>
@@ -1236,7 +1242,7 @@ html[data-theme=dark] #partners .ptl b{color:#33415a}
 <footer>
   <div class="wrap fgrid">
     <div class="fbrand">
-      <a class="flogo" href="#home"><span class="fmark"><img src="logo.svg" alt=""></span><span>NAMED Lab</span></a>
+      <a class="flogo" href="#home"><img class="fspd" src="logo-spider-dark.svg" alt=""><span>NAMED Lab</span></a>
       <p>Nano Advanced Manufacturing and Engineering Devices Laboratory<br>Department of Mechanical Engineering, Hanbat National University</p>
     </div>
     <div class="fcol">
@@ -1767,7 +1773,7 @@ function afterPubRender(page){
   const run=()=>page.forEach(p=>{ if(okId(p.fig)||p.wfig) figUrl(p); });
   (window.requestIdleCallback||(f=>setTimeout(f,300)))(run);
 }
-if(REMOTE_IMAGES){const lg=$("#logo");lg.onload=()=>lg.style.display="block";lg.onerror=()=>lg.remove();lg.src="logo.svg";}
+if(REMOTE_IMAGES){const lg=$("#logo");lg.onload=()=>lg.style.display="block";lg.onerror=()=>lg.remove();lg.src="logo-spider.svg";}
 
 /* ---------- admin mode (owner and editors only) ---------- */
 const FORMS={
