@@ -712,6 +712,39 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
 .pix small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
 /* project tables: cards on phones */
 @media (max-width:720px){.tablewrap table{min-width:0;display:block}.tablewrap thead{display:none}.tablewrap tbody{display:block;border-top:1px solid var(--ink)}.tablewrap tr{display:block;padding:20px 0;border-bottom:1px solid var(--line)}.tablewrap td{display:block;padding:0;border:0}.tablewrap td.p{margin-bottom:12px;font-size:17px}.tablewrap td[data-l]{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;margin-top:6px;font-size:14px;line-height:1.45;white-space:normal}.tablewrap td[data-l]::before{content:attr(data-l);color:var(--muted)}}
+/* ===== news v2 ===== */
+.nflt{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:44px}
+.nflt button{padding:0 0 14px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;font:600 16px/1.3 var(--font);color:var(--muted);cursor:pointer}
+.nflt button span{margin-left:6px;font-weight:500;font-variant-numeric:tabular-nums}
+.nflt button:hover{color:var(--ink)}
+.nflt button[aria-pressed=true]{color:var(--ink);border-color:var(--blue)}
+#allNews{display:block}
+.nld{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,4vw,56px);align-items:center;margin-bottom:72px;cursor:pointer}
+.nim{display:block;overflow:hidden;border-radius:8px;background:#fff;aspect-ratio:3/2;box-shadow:inset 0 0 0 1px var(--line)}
+.nim img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.nld .nim{aspect-ratio:auto}.nld .nim img{height:auto;max-height:460px}
+.nim.fit img{object-fit:contain;padding:10px}
+.nld:hover .nim img,.nrw:hover .nim img{transform:scale(1.03)}
+.nim{position:relative;width:100%;padding:0;border:0;cursor:zoom-in;font:inherit}
+.nim i{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;background:rgba(10,32,64,.78)}
+.nim i::after{content:"";position:absolute;left:10px;top:8px;width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);transition:transform .25s ease}
+.nim[aria-expanded=true] i::after{transform:translateY(4px) rotate(225deg)}
+.ncap{grid-column:1/-1;cursor:default}
+.ncap>div{min-height:0;overflow:hidden}
+.ncap img{display:block;width:min(720px,100%);margin:26px auto 4px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.nmt{font-size:14px;color:var(--muted)}.nmt b{margin-right:10px;color:var(--blue);font-weight:600}
+.nld h3{margin-top:12px;font-size:clamp(24px,2.5vw,32px);line-height:1.38;letter-spacing:-.022em;word-break:keep-all}
+.nsm{margin-top:14px;font-size:16px;line-height:1.7;color:var(--muted);word-break:keep-all}
+.npr{display:inline-block;margin-top:14px;font-size:14px;font-weight:500}
+.nyr{margin:56px 0 0;padding-bottom:14px;border-bottom:1px solid var(--ink);font-size:clamp(24px,2.6vw,32px)}
+.nyr:first-child{margin-top:0}
+.nrw{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:40px;align-items:start;padding:30px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.nrw h3{margin-top:8px;font-size:20px;line-height:1.45;letter-spacing:-.016em;font-weight:600;word-break:keep-all}
+.nrw .nsm{margin-top:8px;font-size:15px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nrw .npr{margin-top:10px}
+.nld:hover h3,.nrw:hover h3{color:var(--blue)}
+@media (max-width:820px){.nflt{margin-bottom:32px}.nld{grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:52px}
+ .nrw{grid-template-columns:minmax(0,1fr) 108px;gap:18px;padding:24px 0}.nrw h3{font-size:17px}.nrw .nim{aspect-ratio:1/1}.nrw .nsm{display:none}.nim.fit img{padding:5px}}
 /* ===== publications v2 ===== */
 .pnum{display:grid;grid-template-columns:repeat(3,auto) minmax(250px,1fr);gap:24px clamp(28px,4.6vw,64px);align-items:end}
 .pnum b{display:block;font-size:clamp(48px,5.6vw,76px);line-height:1;letter-spacing:-.04em;font-weight:700;font-variant-numeric:tabular-nums}
@@ -751,6 +784,11 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
 .ptg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:11px;font-size:14px;font-weight:600;color:var(--blue)}
 .ptg .cv{color:var(--ink)}
 .pth{padding:0;border:1px solid var(--line);border-radius:6px;background:#fff;aspect-ratio:16/10;overflow:hidden;cursor:pointer;width:100%}
+.pth{position:relative}
+.pth i{position:absolute;right:7px;bottom:7px;width:26px;height:26px;border-radius:50%;background:rgba(10,32,64,.78)}
+.pth i::after{content:"";position:absolute;left:9px;top:7px;width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);transition:transform .25s ease}
+.pth:hover i{background:var(--blue)}
+.pth[aria-expanded=true] i::after{transform:translateY(4px) rotate(225deg)}
 .pth img{width:100%;height:100%;object-fit:contain;padding:5px;transition:transform .3s ease}
 .pth:hover{border-color:var(--blue)}.pth:hover img{transform:scale(1.04)}
 .prow>.figc{grid-column:2/4}
@@ -979,7 +1017,7 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
               </ul>
             </div>
           </div>
-          <div class="pix"><details><summary>Honors &amp; awards<span>8</span></summary><ul><li><span class="y">2024</span><span>Best Student Paper Award, Bronze<small>NANO KOREA 2024</small></span></li><li><span class="y">2023</span><span>Future Scholar<small>Wooduk Foundation</small></span></li><li><span class="y">2023</span><span>Outstanding Paper Award<small>Society of Micro and Nano Systems</small></span></li><li><span class="y">2023</span><span>Grand Prize, Student Paper Award<small>LG H&amp;H Future Cosmetics Foundation</small></span></li><li><span class="y">2023</span><span>Selected for “Korean Scientists Who Brighten the Nation” (Hanbitsa)<small>BRIC</small></span></li><li><span class="y">2022</span><span>Outstanding Presentation Paper Award<small>Korean Sensors Society</small></span></li><li><span class="y">2017</span><span>Award, 7th National Student Design Competition<small>Korean Society of Mechanical Engineers</small></span></li><li><span class="y">2017</span><span>Grand Prize, 7th Capstone Design Competition<small>Soongsil University</small></span></li></ul></details><details><summary>Teaching<span>5</span></summary><ul><li><span class="y">Graduate</span><span>Advanced Manufacturing Engineering</span></li><li><span class="y">4th year</span><span>3D Digital Manufacturing<small>Taught in English, project-based</small></span></li><li><span class="y">4th year</span><span>Capstone Design (1), (2)</span></li><li><span class="y">2nd year</span><span>Machining Laboratory</span></li><li><span class="y">1st year</span><span>Introduction to Engineering Design</span></li></ul></details><details><summary>Research interests<span>3</span></summary><ul class="one"><li><span>Smart materials for wearable bio-applications</span></li><li><span>Micro/nano structuring and compositing</span></li><li><span>Antimicrobial composites with green materials</span></li></ul></details></div>
+          <div class="pix"><details><summary>Honors &amp; awards<span>8</span></summary><ul><li><span class="y">2024</span><span>Best Student Paper Award, Bronze<small>NANO KOREA 2024</small></span></li><li><span class="y">2023</span><span>Future Scholar<small>Wooduk Foundation</small></span></li><li><span class="y">2023</span><span>Outstanding Paper Award<small>Society of Micro and Nano Systems</small></span></li><li><span class="y">2023</span><span>Grand Prize, Student Paper Award<small>LG H&amp;H Future Cosmetics Foundation</small></span></li><li><span class="y">2023</span><span>Selected for “Korean Scientists Who Brighten the Nation” (Hanbitsa)<small>BRIC</small></span></li><li><span class="y">2022</span><span>Outstanding Presentation Paper Award<small>Korean Sensors Society</small></span></li><li><span class="y">2017</span><span>Award, 7th National Student Design Competition<small>Korean Society of Mechanical Engineers</small></span></li><li><span class="y">2017</span><span>Grand Prize, 7th Capstone Design Competition<small>Soongsil University</small></span></li></ul></details><details><summary>Teaching<span>8</span></summary><ul><li><span class="y">Graduate</span><span>Advanced Manufacturing Engineering</span></li><li><span class="y">Graduate</span><span>Special Topics in Wearable Devices</span></li><li><span class="y">4th year</span><span>Biomedical Mechanics</span></li><li><span class="y">4th year</span><span>3D Digital Manufacturing<small>Taught in English, project-based</small></span></li><li><span class="y">4th year</span><span>Capstone Design (1), (2)</span></li><li><span class="y">3rd year</span><span>Manufacturing Processes</span></li><li><span class="y">2nd year</span><span>Machining Laboratory</span></li><li><span class="y">1st year</span><span>Introduction to Engineering Design</span></li></ul></details><details><summary>Research interests<span>4</span></summary><ul class="one"><li><span>Functional Micro/Nanofibers<small>Polymer, biomaterial, and functional composite fibers engineered through advanced electrospinning.</small></span></li><li><span>Micro/Nano Manufacturing &amp; Integration<small>Advanced fabrication and heterogeneous integration strategies for functional materials and devices.</small></span></li><li><span>Wearable Diagnostics &amp; Therapeutics<small>Fiber-based wearable platforms for continuous diagnosis, monitoring, and therapeutic applications.</small></span></li><li><span>Flexible Electronics, Wearable Devices &amp; Robotics<small>Fiber-based soft circuits and sensing layers for wearable devices and robotic systems.</small></span></li></ul></details></div>
         </div>
       </div>
     </div>
@@ -1091,7 +1129,7 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
       <p class="lead">Awards, papers, and announcements.</p>
     </div>
   </section>
-  <section class="band"><div class="wrap"><div class="adm" style="margin-bottom:28px"><button class="ebtn" data-add="news" style="margin:0">＋ 뉴스 추가</button></div><div class="grid3 news" id="allNews"></div><nav class="pager" id="newsPager" aria-label="News pages" hidden></nav></div></section>
+  <section class="band"><div class="wrap"><div class="adm" style="margin-bottom:28px"><button class="ebtn" data-add="news" style="margin:0">＋ 뉴스 추가</button></div><div class="nflt" id="newsFlt" role="group" aria-label="Filter news"></div><div class="nlist" id="allNews"></div><nav class="pager" id="newsPager" aria-label="News pages" hidden></nav></div></section>
 </div>
 
 <!-- ================= GALLERY ================= -->
@@ -1458,7 +1496,7 @@ function normDate(v){
 }
 
 /* ---------- pagination ---------- */
-const PG={pubs:1,patents:1,news:1,gallery:1}, PSIZE={pubs:10,patents:10,news:9,gallery:9};
+const PG={pubs:1,patents:1,news:1,gallery:1}, PSIZE={pubs:10,patents:10,news:12,gallery:9};
 const PBAR={pubs:"pubPager",patents:"patPager",news:"newsPager",gallery:"galPager"}, PTOP={pubs:"pubList",patents:"patList",news:"allNews",gallery:"galGrid"};
 function paged(kind,list){
   const size=PSIZE[kind], pages=Math.max(1,Math.ceil(list.length/size));
@@ -1515,7 +1553,7 @@ function renderPubStats(all){
 const roleOf=p=>{ const a=String(p.a||""), r=[]; if(/J\.-H\. Ha\*?†/.test(a)) r.push("Co-first author"); else if(/^J\.-H\. Ha/.test(a)) r.push("First author"); if(/J\.-H\. Ha†?\*/.test(a)) r.push("Corresponding author"); return r; };
 function pubRow2(p,num){
   const link=paperLink(p)||findLink(p), fig=okId(p.fig)||p.wfig, src=fig?figCands(p)[0]:"", R=roleOf(p), cv=p.c?covSrc(p,600,800):"";
-  return `<div class="prow${src?"":" nf"}"><div class="no">${num}</div><div><div class="pj"><b>${esc(p.j)}</b> · ${esc(p.y)}${p.v&&p.v!=="accepted"?" · "+esc(p.v):""}</div><a class="t" href="${esc(link)}" target="_blank" rel="noopener">${esc(p.t)}</a><div class="a">${me(p.a)}</div>${R.length||p.c?`<div class="ptg">${R.map(x=>`<span>${x}</span>`).join("")}${p.c?cv?`<button type="button" class="cvb" aria-expanded="false">${esc(p.c)}</button>`:`<span class="cv">${esc(p.c)}</span>`:""}</div>`:""}${cv?`<div class="figc cvx"><div class="pcv" data-cv="${esc(cv)}" data-alt="${esc(p.j)} ${esc(p.c)}"></div></div>`:""}<button class="adm ebtn" data-edit="pubs:${esc(p.id)}">편집</button></div>${src?`<button type="button" class="pth" data-th="${esc(p.id)}" aria-expanded="false" aria-label="Show figure: ${esc(p.t)}"><img src="${esc(src)}" alt="" loading="lazy"></button><div class="figc"><div class="figp" data-pid="${esc(p.id)}" data-title="${esc(p.t)}"></div></div>`:`<div class="nofig"></div>`}</div>`;
+  return `<div class="prow${src?"":" nf"}"><div class="no">${num}</div><div><div class="pj"><b>${esc(p.j)}</b> · ${esc(p.y)}${p.v&&p.v!=="accepted"?" · "+esc(p.v):""}</div><a class="t" href="${esc(link)}" target="_blank" rel="noopener">${esc(p.t)}</a><div class="a">${me(p.a)}</div>${R.length||p.c?`<div class="ptg">${R.map(x=>`<span>${x}</span>`).join("")}${p.c?cv?`<button type="button" class="cvb" aria-expanded="false">${esc(p.c)}</button>`:`<span class="cv">${esc(p.c)}</span>`:""}</div>`:""}${cv?`<div class="figc cvx"><div class="pcv" data-cv="${esc(cv)}" data-alt="${esc(p.j)} ${esc(p.c)}"></div></div>`:""}<button class="adm ebtn" data-edit="pubs:${esc(p.id)}">편집</button></div>${src?`<button type="button" class="pth" data-th="${esc(p.id)}" aria-expanded="false" aria-label="Show figure: ${esc(p.t)}"><img src="${esc(src)}" alt="" loading="lazy"><i></i></button><div class="figc"><div class="figp" data-pid="${esc(p.id)}" data-title="${esc(p.t)}"></div></div>`:`<div class="nofig"></div>`}</div>`;
 }
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".pth"); if(!b) return; const c=b.nextElementSibling, o=!c.classList.contains("open"); c.classList.toggle("open",o); b.setAttribute("aria-expanded",o); if(o) loadFig($(".figp",c)); });
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".cvb"); if(!b) return; const c=b.closest(".prow").querySelector(".cvx"), o=!c.classList.contains("open"), k=c.firstElementChild; if(o&&!k.firstChild){ const im=new Image(); im.alt=k.dataset.alt; im.src=k.dataset.cv; k.appendChild(im); } c.classList.toggle("open",o); b.setAttribute("aria-expanded",o); });
@@ -1556,6 +1594,27 @@ function relOf(n){
   return String(n.rel||"").split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{ const i=l.lastIndexOf("|"); let nm=i>=0?l.slice(0,i).trim():"", u=safeUrl((i>=0?l.slice(i+1):l).trim()); if(!u) return null; if(!nm){ try{ nm=new URL(u).hostname.replace(/^www\./,""); }catch(e){ nm="기사"; } } return {n:nm,u}; }).filter(Boolean);
 }
 function relLabel(R){ const nm=[...new Set(R.map(x=>x.n))]; return nm.slice(0,3).join(", ")+(nm.length>3?" 등":"")+" 관련 기사 "+R.length+"건"; }
+const NCROP={"wx_df9a4970ac1a456c.webp": "nws_ac1a456c.webp", "wx_168ca603e37c4880.webp": "nws_e37c4880.webp", "wx_6a23a61940d14c7b.webp": "nws_40d14c7b.webp", "wx_ab78006a56a144cb.webp": "nws_56a144cb.webp", "wx_752dc60a023d4bbb.webp": "nws_023d4bbb.webp", "wx_047cd38d13bb4113.webp": "nws_13bb4113.webp", "wx_90bc94f9209a4063.webp": "nws_209a4063.webp", "wx_431ad7982c1b425e.webp": "nws_2c1b425e.webp", "wx_5e56a38e864340d7.webp": "nws_864340d7.webp", "wx_fabd8368d6784c8b.webp": "nws_d6784c8b.webp", "wx_9cab09442f194a61.webp": "nws_2f194a61.webp", "wx_6493cf463f9f4aa6.webp": "nws_3f9f4aa6.webp"};   // article screenshots cropped to the picture itself
+const NFIT=new Set(["nws_e37c4880.webp", "nws_d6784c8b.webp", "nws_2f194a61.webp", "nws_3f9f4aa6.webp"]);
+const newsImg=(n,w,h)=>{ const u=imgOf(n,w,h), c=NCROP[String(u).split("?")[0]]; return c?((window.NIMG||{})[c]||c):u; };
+const newsFit=n=>NFIT.has(NCROP[String(imgOf(n,1,1)).split("?")[0]]);
+let nf="all";
+function newsBody(n){ const R=relOf(n); return `<div class="nmt"><b>${esc(n.k)}</b>${esc(n.d)}</div><h3 lang="ko">${esc(n.t)}</h3>${n.body?`<p class="nsm" lang="ko">${esc(n.body)}</p>`:""}${R.length?`<a class="npr" lang="ko" href="${esc(R[0].u)}" target="_blank" rel="noopener">${esc(relLabel(R))} ↗</a>`:""}<div><button class="adm ebtn" data-edit="news:${esc(n.id)}">편집</button></div>`; }
+function newsPic(n,w,h){ const u=newsImg(n,w,h); return u?`<button type="button" class="nim${newsFit(n)?" fit":""}" aria-expanded="false" aria-label="기사 캡처 펼치기"><img src="${esc(u)}" alt="" loading="lazy"><i></i></button>`:"<span></span>"; }
+const newsCap=n=>{ const u=String(imgOf(n,1400,1400)); return u?`<div class="figc ncap"><div data-cap="${esc((window.NIMG||{})[u.split("?")[0]]||u)}"></div></div>`:""; };
+document.addEventListener("click",e=>{ if(!e.target.closest) return; if(e.target.closest(".ncap")){ e.stopImmediatePropagation(); return; } const b=e.target.closest(".nim"); if(!b) return; e.preventDefault(); e.stopImmediatePropagation();
+  const c=b.closest("article").querySelector(".ncap"); if(!c) return; const k=c.firstElementChild, o=!c.classList.contains("open"); if(o&&!k.firstChild){ const im=new Image(); im.alt="기사 캡처"; im.src=k.dataset.cap; k.appendChild(im); }
+  c.classList.toggle("open",o); b.setAttribute("aria-expanded",o); b.setAttribute("aria-label",o?"기사 캡처 접기":"기사 캡처 펼치기"); },true);
+document.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest(".nim")) e.stopImmediatePropagation(); },true);
+function renderNewsList(news){
+  const c=k=>k==="all"?news.length:news.filter(n=>n.k===k).length, K=["all",...new Set(news.map(n=>n.k).filter(Boolean))];
+  $("#newsFlt").innerHTML=K.map(k=>`<button type="button" data-nf="${esc(k)}" aria-pressed="${k===nf}">${k==="all"?"All":esc(k)}<span>${c(k)}</span></button>`).join("");
+  const L=paged("news",nf==="all"?news:news.filter(n=>n.k===nf)), at=n=>`class="clk" data-view="news:${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(n.t)}"`;
+  const lead=PG.news===1&&nf==="all"?L[0]:null; let h=lead?`<article ${at(lead).replace('"clk"','"clk nld"')}>${newsPic(lead,1200,800)}<div>${newsBody(lead)}</div>${newsCap(lead)}</article>`:"", y="";
+  L.forEach(n=>{ if(n===lead) return; const yy=String(n.d).slice(0,4); if(yy!==y){ y=yy; h+=`<h2 class="nyr">${esc(yy)}</h2>`; } h+=`<article ${at(n).replace('"clk"','"clk nrw"')}><div>${newsBody(n)}</div>${newsPic(n,600,400)}${newsCap(n)}</article>`; });
+  $("#allNews").innerHTML=h;
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("#newsFlt button"); if(!b) return; nf=b.dataset.nf; PG.news=1; renderNewsList(eff("news").sort((a,b)=>normDate(b.d).localeCompare(normDate(a.d)))); });
 function newsCard(n,home){
   const R=relOf(n), rel=R.length?`<a class="rel" lang="ko" href="${esc(R[0].u)}" target="_blank" rel="noopener" title="대표 기사 열기: ${esc(R[0].n)}">${esc(relLabel(R))}</a>`:"";
   return `<article class="card clk" data-view="news:${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(n.t)}" style="background:${home?"#fff":"var(--bg-alt)"}"><div class="ph" data-src="${esc(imgOf(n,800,500))}"><span class="lbl"><small>${esc(n.k)}</small>${esc(n.d)}</span></div><div class="txt"><time>${esc(n.d)}${n.k?" · "+esc(n.k):""}</time><h3 lang="ko">${esc(n.t)}</h3>${rel}${home?"":`<button class="adm ebtn" data-edit="news:${esc(n.id)}">편집</button>`}</div></article>`;
@@ -1618,7 +1677,7 @@ function renderAll(){
   const news=eff("news").sort(byDate);
   $("#homeNews").innerHTML=news.slice(0,5).map(n=>newsCard(n,true)).join("");
   $("#homeGal").innerHTML=eff("gallery").sort(byDate).slice(0,5).map(galCard).join("");
-  $("#allNews").innerHTML=paged("news",news).map(n=>newsCard(n)).join("");
+  renderNewsList(news);
   $("#galGrid").innerHTML=paged("gallery",eff("gallery").sort(byDate)).map(galCard).join("");
   const P=eff("people"); $("#statPeople").textContent=P.filter(m=>m.g==="researcher"||m.g==="intern").length;
   const grp=g=>P.filter(m=>m.g===g).sort((a,b)=>(Number(a.o)||0)-(Number(b.o)||0)).map(memCard).join("");
