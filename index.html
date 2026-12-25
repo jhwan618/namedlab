@@ -2177,8 +2177,8 @@ route(true);
 <script src="lab.js?v=20261223d"></script>
 <script>
 (function(){var v=document.getElementById('filmLoop'),b=document.getElementById('filmBtn');if(!v||!b)return;
-var c=navigator.connection||{},still=matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(max-width:760px)').matches||c.saveData,box,f,seen=false;
-function run(){if(seen&&!still&&!(box&&box.classList.contains('on'))){if(!v.src)v.src='film-loop.mp4';var p=v.play();if(p)p.catch(function(){})}else v.pause()}
+var c=navigator.connection||{},still=matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData,small=matchMedia('(max-width:760px)').matches,box,f,seen=false;
+function run(){if(seen&&!still&&!(box&&box.classList.contains('on'))){if(!v.src)v.src=small?'film-loop-m.mp4':'film-loop.mp4';var p=v.play();if(p)p.catch(function(){})}else v.pause()}
 v.addEventListener('playing',function(){v.classList.add('on')});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;run()},{threshold:.25}).observe(v.parentNode);
 function close(){if(!box||!box.classList.contains('on'))return;f.pause();box.classList.remove('on');document.documentElement.style.overflow='';b.focus({preventScroll:true});run()}
