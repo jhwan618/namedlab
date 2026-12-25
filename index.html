@@ -2026,7 +2026,7 @@ $$(".dd>a").forEach(a=>a.addEventListener("click",e=>{
 let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{drawAllArt();if($('.page.on').dataset.page==="home")hero.start();},150);});
 route(true);
 </script>
-<script src="banners.js?v=20261225"></script>
+<script src="banners.js?v=20261225b"></script>
 <script>
 /* team banner: head count follows the member list */
 (function(){ function f(){ const P=eff("people"), n=g=>P.filter(m=>m.g===g).length; document.querySelectorAll('.page[data-page=researchers] svg.ill text').forEach(t=>{ if(/^Researchers \d+ · Interns \d+$/.test(t.textContent)) t.textContent=`Researchers ${n("researcher")} · Interns ${n("intern")}`; }); }
