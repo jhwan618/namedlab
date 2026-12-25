@@ -696,6 +696,8 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
 @media (min-width:981px){.th-btn{order:3}.nav .links{margin-left:auto}}
 @media (max-width:980px){.th-btn{margin-left:auto;margin-right:2px}}
 
+/* project tables: cards on phones */
+@media (max-width:720px){.tablewrap table{min-width:0;display:block}.tablewrap thead{display:none}.tablewrap tbody{display:block;border-top:1px solid var(--ink)}.tablewrap tr{display:block;padding:20px 0;border-bottom:1px solid var(--line)}.tablewrap td{display:block;padding:0;border:0}.tablewrap td.p{margin-bottom:12px;font-size:17px}.tablewrap td[data-l]{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;margin-top:6px;font-size:14px;line-height:1.45;white-space:normal}.tablewrap td[data-l]::before{content:attr(data-l);color:var(--muted)}}
 /* ===== publications v2 ===== */
 .pnum{display:grid;grid-template-columns:repeat(3,auto) minmax(250px,1fr);gap:24px clamp(28px,4.6vw,64px);align-items:end}
 .pnum b{display:block;font-size:clamp(48px,5.6vw,76px);line-height:1;letter-spacing:-.04em;font-weight:700;font-variant-numeric:tabular-nums}
@@ -869,8 +871,8 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
     <div class="wrap cta-band">
       <div style="display:flex;flex-direction:column;gap:18px">
         <p class="eyebrow">Open positions</p>
-        <h2 class="h-lg">Build the next wearable with us.</h2>
-        <p class="lead">We are looking for passionate, motivated students interested in nano/micro engineering and wearable healthcare.</p>
+        <h2 class="h-lg">Build what comes next with us.</h2>
+        <p class="lead">We are looking for passionate, motivated students who want to understand how nanofabrication works and turn it into devices that matter.</p>
       </div>
       <div><a class="btn light" href="#join">See open positions</a></div>
     </div>
@@ -944,7 +946,7 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
           <dl>
             <dt>Email</dt><dd><a href="mailto:jhha@hanbat.ac.kr">jhha@hanbat.ac.kr</a></dd>
             <dt>Phone</dt><dd>+82-42-821-1161</dd>
-            <dt>Links</dt><dd><a href="https://scholar.google.com/citations?user=2qTNl5wAAAAJ&hl=ko" target="_blank" rel="noopener">Google Scholar</a> &nbsp;·&nbsp; <a href="https://www.namedlab.com/_files/ugd/1fcfb8_46e3c1669b6b49a0896fa7a3556505da.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a></dd>
+            <dt>Links</dt><dd><a href="https://scholar.google.com/citations?user=2qTNl5wAAAAJ&hl=ko" target="_blank" rel="noopener">Google Scholar</a> &nbsp;·&nbsp; <a href="CV_Ji-Hwan_Ha.pdf?v=20261225" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a></dd>
           </dl>
           <div class="tl">
             <div>
@@ -1095,8 +1097,8 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
     <div class="wrap">
       <p class="eyebrow">Join us</p>
       <h1 class="h-xl" style="font-size:clamp(40px,6vw,72px)">We are recruiting.</h1>
-      <p class="lead" style="max-width:58ch">NAMED Lab is seeking passionate and motivated students interested in nano/micro engineering and wearable healthcare applications.</p>
-      <p style="color:var(--muted);font-size:16px;max-width:58ch">나노/마이크로 공학과 웨어러블 헬스케어에 관심 있는 열정적인 학생을 기다립니다.</p>
+      <p class="lead" style="max-width:58ch">NAMED Lab is seeking passionate and motivated students who want to understand how nanofabrication works and turn it into devices that matter.</p>
+      <p style="color:var(--muted);font-size:16px;max-width:58ch">나노공정의 원리를 파고들고, 이를 의미 있는 소자로 이어 갈 열정적인 학생을 기다립니다.</p>
     </div>
   </section>
 
@@ -1338,7 +1340,7 @@ const INTERNS = [
  {open:1}
 ];
 const ALUMNI = [
- {n:"Seungha Kim",r:"황성공업",s:"B.S., HBNU Mechanical Engineering",i:"1fcfb8_4a1ef67a88b04857b703ebc407c0cf93~mv2.jpg"}
+ {n:"Seungha Kim",ko:"김승하",r:"Hwangsung Industrial (황성공업)",s:"B.S., HBNU Mechanical Engineering",i:"1fcfb8_4a1ef67a88b04857b703ebc407c0cf93~mv2.jpg"}
 ];
 const PROJ_ON = [
  ["Breakthrough technology for diagnostic and therapeutic clothing based on electrospun nanofiber composites and functionalization","National Research Foundation of Korea · Sejong Science Fellowship (MSIT)","2025.03 – 2030.02","Principal investigator"],
@@ -1402,7 +1404,7 @@ const BASE = {
     {id:"patents",t:"Patents.",b:"Registered and filed patents."},
     {id:"news",t:"Lab news.",b:"Awards, papers, and announcements."},
     {id:"gallery",t:"Life at NAMED Lab.",b:"Conferences, seminars, and everyday moments."},
-    {id:"join",t:"We are recruiting.",b:"NAMED Lab is seeking passionate and motivated students interested in nano/micro engineering and wearable healthcare applications."}
+    {id:"join",t:"We are recruiting.",b:"NAMED Lab is seeking passionate and motivated students who want to understand how nanofabrication works and turn it into devices that matter."}
   ],
   site: [{id:"hi",j:[]},{id:"scholar",c:"",h:"",i10:"",d:""}],   // scholar = citation metrics typed in by the admin          // hi.j = journals shown in blue (high-impact), chosen in admin mode
   research: [
@@ -1591,7 +1593,7 @@ function memCard(m){
   const ini=String(m.n||"").split(/[ -]/).filter(Boolean).map(x=>x[0]).slice(0,2).join("").toUpperCase();
   return `<div class="mem"><div class="ph av" data-src="${esc(imgOf(m,538,646))}"><span class="ini">${esc(ini)}</span>${m.tag?`<span class="mtag">${esc(m.tag)}</span>`:""}</div><b>${esc(m.n)}${m.ko?`<span class="ko" style="display:inline" lang="ko">${esc(m.ko)}</span>`:""}</b><span class="role">${esc(m.r)}</span><span>${esc(m.s)}</span><button class="adm ebtn" data-edit="people:${esc(m.id)}" style="margin-top:8px">편집</button></div>`;
 }
-function projTable(rows){return `<thead><tr><th>Project</th><th>Funding</th><th>Period</th><th>Role</th></tr></thead><tbody>`+rows.map(r=>`<tr><td class="p">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="d">${r[2]}</td><td>${r[3]}</td></tr>`).join("")+"</tbody>";}
+function projTable(rows){return `<thead><tr><th>Project</th><th>Funding</th><th>Period</th><th>Role</th></tr></thead><tbody>`+rows.map(r=>`<tr><td class="p">${esc(r[0])}</td><td data-l="Funding">${esc(r[1])}</td><td class="d" data-l="Period">${r[2]}</td><td data-l="Role">${r[3]}</td></tr>`).join("")+"</tbody>";}
 function renderAll(){
   renderBanners(); renderPubs(); renderPatents(); renderResearch(); renderPartners();
   const pubs=eff("pubs");
@@ -2010,6 +2012,11 @@ let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>
 route(true);
 </script>
 <script src="banners.js?v=20261225"></script>
+<script>
+/* team banner: head count follows the member list */
+(function(){ function f(){ const P=eff("people"), n=g=>P.filter(m=>m.g===g).length; document.querySelectorAll('.page[data-page=researchers] svg.ill text').forEach(t=>{ if(/^Researchers \d+ · Interns \d+$/.test(t.textContent)) t.textContent=`Researchers ${n("researcher")} · Interns ${n("intern")}`; }); }
+  document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>setTimeout(f)):f(); })();
+</script>
 <script src="members.js?v=20261223"></script>
 <script src="xmas.js?v=20261211"></script>
 <script src="glass.js?v=20261211c"></script>
