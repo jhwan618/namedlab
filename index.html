@@ -696,6 +696,20 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
 @media (min-width:981px){.th-btn{order:3}.nav .links{margin-left:auto}}
 @media (max-width:980px){.th-btn{margin-left:auto;margin-right:2px}}
 
+/* PI: expandable sections */
+.pix{margin-top:44px;border-top:1px solid var(--ink)}
+.pix details{border-bottom:1px solid var(--line)}
+.pix summary{display:flex;align-items:center;gap:10px;padding:20px 4px 20px 0;list-style:none;cursor:pointer;font-size:19px;font-weight:600;letter-spacing:-.012em}
+.pix summary::-webkit-details-marker{display:none}
+.pix summary span{font-size:15px;font-weight:500;color:var(--muted)}
+.pix summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:translateY(-3px) rotate(45deg);transition:transform .25s ease}
+.pix details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.pix summary:hover{color:var(--blue)}
+.pix ul{list-style:none;margin:0;padding:0 0 22px}
+.pix li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:10px 0;font-size:16px;line-height:1.45}
+.pix .one li{grid-template-columns:1fr}
+.pix li .y{color:var(--muted);font-variant-numeric:tabular-nums}
+.pix small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
 /* project tables: cards on phones */
 @media (max-width:720px){.tablewrap table{min-width:0;display:block}.tablewrap thead{display:none}.tablewrap tbody{display:block;border-top:1px solid var(--ink)}.tablewrap tr{display:block;padding:20px 0;border-bottom:1px solid var(--line)}.tablewrap td{display:block;padding:0;border:0}.tablewrap td.p{margin-bottom:12px;font-size:17px}.tablewrap td[data-l]{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;margin-top:6px;font-size:14px;line-height:1.45;white-space:normal}.tablewrap td[data-l]::before{content:attr(data-l);color:var(--muted)}}
 /* ===== publications v2 ===== */
@@ -946,7 +960,7 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
           <dl>
             <dt>Email</dt><dd><a href="mailto:jhha@hanbat.ac.kr">jhha@hanbat.ac.kr</a></dd>
             <dt>Phone</dt><dd>+82-42-821-1161</dd>
-            <dt>Links</dt><dd><a href="https://scholar.google.com/citations?user=2qTNl5wAAAAJ&hl=ko" target="_blank" rel="noopener">Google Scholar</a> &nbsp;·&nbsp; <a href="CV_Ji-Hwan_Ha.pdf?v=20261225" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a></dd>
+            <dt>Links</dt><dd><a href="https://scholar.google.com/citations?user=2qTNl5wAAAAJ&hl=ko" target="_blank" rel="noopener">Google Scholar</a> &nbsp;·&nbsp; <a href="CV_Ji-Hwan_Ha.pdf?v=20261225b" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a></dd>
           </dl>
           <div class="tl">
             <div>
@@ -965,6 +979,7 @@ body.lg .nav.dark .th-btn,html[data-theme=dark] body.lg .nav .th-btn{color:#fff}
               </ul>
             </div>
           </div>
+          <div class="pix"><details><summary>Honors &amp; awards<span>8</span></summary><ul><li><span class="y">2024</span><span>Best Student Paper Award, Bronze<small>NANO KOREA 2024</small></span></li><li><span class="y">2023</span><span>Future Scholar<small>Wooduk Foundation</small></span></li><li><span class="y">2023</span><span>Outstanding Paper Award<small>Society of Micro and Nano Systems</small></span></li><li><span class="y">2023</span><span>Grand Prize, Student Paper Award<small>LG H&amp;H Future Cosmetics Foundation</small></span></li><li><span class="y">2023</span><span>Selected for “Korean Scientists Who Brighten the Nation” (Hanbitsa)<small>BRIC</small></span></li><li><span class="y">2022</span><span>Outstanding Presentation Paper Award<small>Korean Sensors Society</small></span></li><li><span class="y">2017</span><span>Award, 7th National Student Design Competition<small>Korean Society of Mechanical Engineers</small></span></li><li><span class="y">2017</span><span>Grand Prize, 7th Capstone Design Competition<small>Soongsil University</small></span></li></ul></details><details><summary>Teaching<span>5</span></summary><ul><li><span class="y">Graduate</span><span>Advanced Manufacturing Engineering</span></li><li><span class="y">4th year</span><span>3D Digital Manufacturing<small>Taught in English, project-based</small></span></li><li><span class="y">4th year</span><span>Capstone Design (1), (2)</span></li><li><span class="y">2nd year</span><span>Machining Laboratory</span></li><li><span class="y">1st year</span><span>Introduction to Engineering Design</span></li></ul></details><details><summary>Research interests<span>3</span></summary><ul class="one"><li><span>Smart materials for wearable bio-applications</span></li><li><span>Micro/nano structuring and compositing</span></li><li><span>Antimicrobial composites with green materials</span></li></ul></details></div>
         </div>
       </div>
     </div>
@@ -1340,7 +1355,7 @@ const INTERNS = [
  {open:1}
 ];
 const ALUMNI = [
- {n:"Seungha Kim",ko:"김승하",r:"Hwangsung Industrial (황성공업)",s:"B.S., HBNU Mechanical Engineering",i:"1fcfb8_4a1ef67a88b04857b703ebc407c0cf93~mv2.jpg"}
+ {n:"Seungha Kim",r:"Hwangsung Industrial (황성공업)",s:"B.S., HBNU Mechanical Engineering",i:"1fcfb8_4a1ef67a88b04857b703ebc407c0cf93~mv2.jpg"}
 ];
 const PROJ_ON = [
  ["Breakthrough technology for diagnostic and therapeutic clothing based on electrospun nanofiber composites and functionalization","National Research Foundation of Korea · Sejong Science Fellowship (MSIT)","2025.03 – 2030.02","Principal investigator"],
