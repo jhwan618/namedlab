@@ -2181,7 +2181,7 @@ var c=navigator.connection||{},still=matchMedia('(prefers-reduced-motion:reduce)
 /* match the film to the display: 60 fps source, played at a rate that divides the refresh rate evenly (100 Hz -> 50 fps) */
 var hz=0,pb=false;
 function probe(){if(pb)return;pb=true;var a=[],l=0;requestAnimationFrame(function f(t){if(l)a.push(t-l);l=t;if(a.length<40)requestAnimationFrame(f);else{a.sort(function(x,y){return x-y});hz=1000/a[20];pb=false;run()}})}
-function load(){var r=1;if(!small&&hz>=45){r=hz/Math.max(1,Math.round(hz/60))/60;if(Math.abs(r-1)<.03)r=1}v.src=small?'film-loop-m.mp4':hz<45?'film-loop.mp4':'film-loop-60.mp4';v.defaultPlaybackRate=v.playbackRate=r}
+function load(){var r=1;if(!small&&hz>=45){r=hz/Math.max(1,Math.round(hz/60))/60;if(Math.abs(r-1)<.03)r=1}v.src=small?'film-loop-m.mp4':hz<45?'film-loop-hd30.mp4':'film-loop-hd60.mp4';v.defaultPlaybackRate=v.playbackRate=r}
 function run(){if(seen&&!still&&!(box&&box.classList.contains('on'))){if(!v.src){if(!small&&!hz){probe();return}load()}var p=v.play();if(p)p.catch(function(){})}else v.pause()}
 v.addEventListener('playing',function(){v.classList.add('on')});
 /* slow machine: if many frames are dropped, switch to the light file, then to the still */
