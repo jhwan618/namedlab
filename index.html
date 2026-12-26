@@ -856,6 +856,26 @@ footer .flgd{height:46px;width:auto}
 .film .wb i{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}.film .wb i svg{width:13px;height:13px;margin-left:2px;fill:var(--navy)}
 .film .wb span{color:#b9cbe6;font-variant-numeric:tabular-nums}
 @media (max-width:760px){.film .fm{height:auto;min-height:0;aspect-ratio:4/3}.film .fm video,.film .fm img{object-position:27% 50%}.film .fm::after{background:linear-gradient(180deg,rgba(3,10,22,0) 62%,#030a16 100%)}.film .tx{position:static;padding:6px 0 44px}.film .tx .wrap{flex-direction:column;align-items:flex-start;gap:22px}}
+.nls{transition:opacity .4s}.infilm .nls{opacity:0}
+.film .hudc{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.film .call{position:absolute;z-index:2;top:max(84px,9.5%);left:5.4%;max-width:56%;opacity:0;pointer-events:none;text-shadow:0 0 26px rgba(3,10,22,.95),0 1px 6px rgba(3,10,22,.8)}
+.film .call.r{left:auto;right:5.4%}
+.film .call i{display:block;font-style:normal;font-weight:500;font-size:clamp(12px,1.05vw,20px);letter-spacing:.14em;color:#9adbff}
+.film .call b{display:block;font-weight:600;font-size:clamp(20px,2.15vw,40px);letter-spacing:-.018em;line-height:1.2;margin:.2em 0 .72em;white-space:nowrap}
+.film .call span{display:block;font-size:clamp(13.5px,1.32vw,25px);line-height:1.42;color:rgba(255,255,255,.92);white-space:nowrap}
+.film .mark{position:absolute;z-index:2;left:52.6%;top:46%;transform:translateY(-50%);pointer-events:none;opacity:1;transition:opacity .5s}
+.film .mark img{position:static;width:auto;height:clamp(64px,7.4vw,140px);object-fit:contain;display:block;margin-bottom:clamp(12px,1.5vw,28px)}
+.film .mark b{display:block;font-weight:600;font-size:clamp(32px,4vw,76px);letter-spacing:-.025em;line-height:1.1}
+.film .mark em{display:block;font-style:normal;font-size:clamp(16px,1.95vw,37px);color:rgba(255,255,255,.88);margin:.35em 0 1.5em}
+.film .mark span{display:block;font-size:clamp(12px,1.3vw,24px);line-height:1.45;color:rgba(255,255,255,.8)}
+@media (max-width:760px){
+.film .fm{aspect-ratio:auto;height:calc(75vw + 146px)}.film .fm video,.film .fm img{height:75vw;bottom:auto}
+.film .fm::after{bottom:auto;height:calc(75vw + 1px);background:linear-gradient(180deg,rgba(3,10,22,0) 78%,#030a16 100%)}
+.film .call,.film .call.r{top:calc(75vw + 6px);left:22px;right:22px;max-width:none;text-shadow:none}
+.film .call i{font-size:11px}.film .call b{font-size:17px;white-space:normal;line-height:1.25;margin:3px 0 8px}.film .call span{font-size:13px;line-height:1.4;white-space:normal}.film .call span br{display:none}
+.film .mark{left:22px;right:22px;top:calc(75vw + 12px);transform:none;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}
+.film .mark img{height:66px;grid-row:1/5;margin:2px 0 0}.film .mark b{font-size:22px}.film .mark em{font-size:14.5px;margin:2px 0 7px}.film .mark span{font-size:11.5px;line-height:1.4}.film .mark span br{display:none}
+}
 .filmbox{position:fixed;inset:0;z-index:400;background:rgba(2,6,14,.95);display:none;place-items:center}.filmbox.on{display:grid}
 .filmbox video{width:min(96vw,calc(88vh*16/9));max-height:88vh;aspect-ratio:16/9;background:#000;border-radius:10px}
 .filmbox button{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1;cursor:pointer}
@@ -916,8 +936,8 @@ footer .flgd{height:46px;width:auto}
     </div>
   </section>
 
-  <section class="film" aria-label="Lab film">
-    <div class="fm"><img src="film-poster.jpg" alt="A tree woven from electrospun fibers, with the lab's four research fields on its branches" width="1600" height="900" loading="lazy"><video id="filmLoop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <section class="film navy" aria-label="Lab film">
+    <div class="fm"><img src="film-poster.jpg" alt="A tree woven from electrospun fibers, with the lab's four research fields on its branches" width="1600" height="900" loading="lazy"><video id="filmLoop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><canvas class="hudc" id="filmHud" aria-hidden="true"></canvas><div class="call" aria-hidden="true"><i>FIELD 01</i><b>Functional Micro/Nanofibers</b><span>Polymer, biomaterial, and functional composite fibers<br> engineered through advanced electrospinning.</span></div><div class="call r" aria-hidden="true"><i>FIELD 02</i><b>Micro/Nano Manufacturing &amp; Integration</b><span>Advanced fabrication and heterogeneous integration strategies<br> for functional materials and devices.</span></div><div class="call" aria-hidden="true"><i>FIELD 03</i><b>Wearable Diagnostics &amp; Therapeutics</b><span>Fiber-based wearable platforms for continuous diagnosis,<br> monitoring, and therapeutic applications.</span></div><div class="call r" aria-hidden="true"><i>FIELD 04</i><b>Flexible Electronics, Wearable Devices &amp; Robotics</b><span>Fiber-based soft circuits and sensing layers<br> for wearable devices and robotic systems.</span></div><div class="mark" id="filmMark" aria-hidden="true"><img src="logo-dark.svg?v=1" alt=""><b>NAMED Lab</b><em>One root question. Four fields.</em><span>Nano Advanced Manufacturing<br> and Engineering Devices Laboratory</span><span>Hanbat National University</span></div></div>
     <div class="tx"><div class="wrap">
       <div><p class="eyebrow">The root question</p><h2>What holds a fiber<br>to an interface?</h2></div>
       <button class="wb" id="filmBtn" type="button"><i><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg></i>Watch the film <span>0:52</span></button>
@@ -2187,17 +2207,43 @@ route(true);
 <script>
 (function(){var v=document.getElementById('filmLoop'),b=document.getElementById('filmBtn');if(!v||!b)return;
 var c=navigator.connection||{},still=matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData,small=matchMedia('(max-width:760px)').matches,box,f,seen=false;
-/* match the film to the display: 60 fps source, played at a rate that divides the refresh rate evenly (100 Hz -> 50 fps) */
-var hz=0,pb=false;
+/* The clip holds every rendered frame at 60 fps and plays at about half speed, at a rate that divides the refresh rate evenly. */
+var hz=0,pb=false,base=.5;
 function probe(){if(pb)return;pb=true;var a=[],l=0;requestAnimationFrame(function f(t){if(l)a.push(t-l);l=t;if(a.length<40)requestAnimationFrame(f);else{a.sort(function(x,y){return x-y});hz=1000/a[20];pb=false;run()}})}
-function load(){var r=1;if(!small&&hz>=45){r=hz/Math.max(1,Math.round(hz/60))/60;if(Math.abs(r-1)<.03)r=1}v.src=small?'film-loop-m.mp4':hz<45?'film-loop-hd30.mp4':'film-loop-hd60.mp4';v.defaultPlaybackRate=v.playbackRate=r}
+function rate(r){if(Math.abs(v.playbackRate-r)>.001)v.playbackRate=r}
+function load(){base=hz>=25?hz/Math.max(1,Math.round(hz/30))/60:.5;if(Math.abs(base-.5)<.02)base=.5;v.src=small?'film-loop-m60.mp4':'film-loop-hd60.mp4';v.defaultPlaybackRate=v.playbackRate=base}
+/* Field call-outs and the closing mark, drawn over the clip so the text stays sharp at any size. */
+var AN=[[[0.45,0.6],[0.453,0.616],[0.454,0.619],[0.454,0.617],[0.453,0.614],[0.452,0.611],[0.45,0.609],[0.447,0.61],[0.435,0.626],[0.399,0.68],[0.322,0.803],[0.218,0.971],[0.077,1.198],[-0.05,1.408]],[[0.557,0.6],[0.548,0.616],[0.547,0.62],[0.547,0.618],[0.548,0.615],[0.549,0.612],[0.551,0.609],[0.554,0.61],[0.566,0.625],[0.602,0.679],[0.68,0.799],[0.786,0.964],[0.927,1.187],[1.056,1.394]],[[0.441,0.597],[0.452,0.617],[0.454,0.621],[0.453,0.62],[0.452,0.617],[0.451,0.614],[0.449,0.611],[0.446,0.612],[0.434,0.626],[0.398,0.679],[0.332,0.781],[0.214,0.963],[0.072,1.185],[-0.058,1.39]],[[0.559,0.598],[0.548,0.62],[0.547,0.625],[0.548,0.626],[0.55,0.624],[0.551,0.622],[0.553,0.618],[0.553,0.613],[0.55,0.6],[0.536,0.567],[0.51,0.51],[0.484,0.455],[0.457,0.404],[0.439,0.371]]],TT=[3.2,7.2,11.2,15.2],fm=v.parentNode,cv=document.getElementById('filmHud'),q=cv.getContext('2d'),calls=fm.querySelectorAll('.call'),mark=document.getElementById('filmMark'),hudOn=false,cw=0,ch=0;
+function ss(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+function anchor(k,p){var a=AN[k],u=Math.min(a.length-1.001,Math.max(0,p/.26)),i=u|0,f=u-i,x=a[i][0]+(a[i+1][0]-a[i][0])*f,y=a[i][1]+(a[i+1][1]-a[i][1])*f,W=fm.clientWidth,H=v.clientHeight,vw=v.videoWidth||16,vh=v.videoHeight||9;
+ if(/-m60/.test(v.currentSrc))x=(x*1600-108)/1200;var s=Math.max(W/vw,H/vh);return [x*vw*s+(W-vw*s)*(small?.27:.5),y*vh*s+(H-vh*s)*(small?.5:.4)]}
+function ring(x,y,p,o,z){var u=ss(0,.35,p),m,a;q.strokeStyle=q.fillStyle='#99dbff';q.globalAlpha=.95*o;q.beginPath();q.arc(x,y,4.2*z,0,7);q.fill();q.lineWidth=1.8*z;q.globalAlpha=.85*u*o;q.beginPath();q.arc(x,y,20*z*(2-u),-Math.PI/2,-Math.PI/2+2*Math.PI*u);q.stroke();
+ q.lineWidth=2.6*z;q.globalAlpha=.55*u*o;for(m=0;m<3;m++){a=p*.9+m*2.0944;q.beginPath();q.arc(x,y,(30+8*(1-u))*z,a,a+.75);q.stroke()}q.lineWidth=z;q.globalAlpha=.35*u*o;for(m=0;m<24;m++){a=-p*.25+m*.2618;q.beginPath();q.moveTo(x+38*z*Math.cos(a),y+38*z*Math.sin(a));q.lineTo(x+42.5*z*Math.cos(a),y+42.5*z*Math.sin(a));q.stroke()}}
+function line(P,d){var i,L,f;q.beginPath();q.moveTo(P[0][0],P[0][1]);for(i=1;i<P.length&&d>0;i++){L=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);f=Math.min(1,d/L);q.lineTo(P[i-1][0]+(P[i][0]-P[i-1][0])*f,P[i-1][1]+(P[i][1]-P[i-1][1])*f);d-=L}q.stroke()}
+function plen(P){for(var s=0,i=1;i<P.length;i++)s+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return s}
+function hud(t){var W=fm.clientWidth,H=fm.clientHeight,D=Math.min(2,window.devicePixelRatio||1),k,l=t*2;if(cw!==W||ch!==H||cv.width!==Math.round(W*D)){cw=W;ch=H;cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
+ q.setTransform(D,0,0,D,0,0);q.clearRect(0,0,W,H);q.lineCap='round';q.lineJoin='round';var z=Math.max(.62,Math.min(1.25,W/1700));
+ for(k=0;k<4;k++){var e=calls[k],p=l-TT[k]-.45,on=p>0&&p<3.5;if(!on){if(e.style.opacity!=='0')e.style.opacity=0;continue}
+  var o=1-ss(3.05,3.5,p),lo=o*(1-ss(2.45,2.85,p)),A=anchor(k,p),b=e.children[1],c=e.children[2],B=b.getBoundingClientRect(),C=c.getBoundingClientRect(),F=fm.getBoundingClientRect(),x0=B.left-F.left,x1=Math.max(B.right,C.right)-F.left,yl=(B.bottom+C.top)/2-F.top,P;
+  e.style.opacity=o;e.children[0].style.opacity=ss(.42,.7,p);b.style.clipPath='inset(-10% '+(100-104*ss(.5,1,p)).toFixed(1)+'% -10% -2%)';c.style.opacity=ss(.95,1.4,p);
+  if(small){var ty=v.clientHeight+2;P=[A,[A[0],ty],[x0,ty]]}
+  else{var ex=Math.abs(x0-26-A[0])<Math.abs(x1+34-A[0])?x0-26:x1+34,ye=C.bottom-F.top+26*z;P=[A,[ex,ye],[ex,yl],[ex<x0?x1:x0,yl]]}
+  if(lo>0){var dx=P[1][0]-A[0],dy=P[1][1]-A[1],n=Math.hypot(dx,dy)||1;ring(A[0],A[1],p,lo,z);P[0]=[A[0]+dx/n*35*z,A[1]+dy/n*35*z]}
+  q.strokeStyle='#99dbff';q.lineWidth=1.8*z;
+  if(lo>0&&n>35*z){q.globalAlpha=.9*lo;line(small?P:P.slice(0,3),plen(small?P:P.slice(0,3))*ss(.18,.62,p))}
+  if(!small){q.globalAlpha=.9*o;line(P.slice(2),plen(P.slice(2))*ss(.56,1,p))}}
+ q.globalAlpha=1;var m=ss(10.15,10.7,t)*(1-ss(12.15,12.55,t));mark.style.opacity=m}
+function tick(){if(v.paused||still){hudOn=false;return}var t=v.currentTime;rate(t>11.3&&t<12.05?.18:base);hud(t);requestAnimationFrame(tick)}
+function hudStart(){if(!hudOn&&!still){hudOn=true;mark.style.transition='none';requestAnimationFrame(tick)}}
+function hudOff(){q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,cv.width,cv.height);calls.forEach(function(e){e.style.opacity=0});mark.style.transition='';mark.style.opacity=1}
+v.addEventListener('playing',hudStart);
 function run(){if(seen&&!still&&!(box&&box.classList.contains('on'))){if(!v.src){if(!small&&!hz){probe();return}load()}var p=v.play();if(p)p.catch(function(){})}else v.pause()}
 v.addEventListener('playing',function(){v.classList.add('on')});
 /* slow machine: if many frames are dropped, switch to the light file, then to the still */
-var lvl=small?1:0,pq=null;setInterval(function(){if(v.paused||document.hidden||!v.getVideoPlaybackQuality){pq=null;return}var q=v.getVideoPlaybackQuality(),n=[q.totalVideoFrames,q.droppedVideoFrames,v.currentTime];if(pq&&n[0]>=pq[0]){var tot=n[0]-pq[0],bad=n[1]-pq[1];if(tot>40&&bad/tot>.2){pq=null;if(lvl++===0){v.src='film-loop-m.mp4';v.defaultPlaybackRate=v.playbackRate=1;run()}else{still=true;v.classList.remove('on');v.pause()}return}}pq=n},3000);
+var lvl=small?1:0,pq=null;setInterval(function(){if(v.paused||document.hidden||!v.getVideoPlaybackQuality){pq=null;return}var q=v.getVideoPlaybackQuality(),n=[q.totalVideoFrames,q.droppedVideoFrames,v.currentTime];if(pq&&n[0]>=pq[0]){var tot=n[0]-pq[0],bad=n[1]-pq[1];if(tot>40&&bad/tot>.2){pq=null;if(lvl++===0){v.src='film-loop-m60.mp4';v.defaultPlaybackRate=v.playbackRate=base;run()}else{still=true;v.classList.remove('on');v.pause();hudOff()}return}}pq=n},3000);
 /* rest the hero animation while it is off screen */
 var hs=document.querySelector('.page[data-page="home"] .hero');if(hs&&'IntersectionObserver' in window&&typeof hero!=='undefined')new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting)hero.start();else hero.stop()}).observe(hs);
-if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;run()},{threshold:.25}).observe(v.parentNode);
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;document.body.classList.toggle('infilm',seen);run()},{threshold:.25}).observe(v.parentNode);
 function close(){if(!box||!box.classList.contains('on'))return;f.pause();box.classList.remove('on');document.documentElement.style.overflow='';b.focus({preventScroll:true});run()}
 b.addEventListener('click',function(){if(!box){box=document.createElement('div');box.className='filmbox';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Lab film');box.innerHTML='<video controls playsinline poster="film-poster.jpg" src="film.mp4?v=2"></video><button type="button" aria-label="Close">\u00d7</button>';document.body.appendChild(box);f=box.firstChild;box.lastChild.onclick=close;box.addEventListener('click',function(e){if(e.target===box)close()});f.addEventListener('ended',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});window.addEventListener('hashchange',close)}
 f.currentTime=0;box.classList.add('on');document.documentElement.style.overflow='hidden';v.pause();var p=f.play();if(p)p.catch(function(){});box.lastChild.focus()});
