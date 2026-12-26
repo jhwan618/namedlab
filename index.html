@@ -833,12 +833,12 @@ html[data-theme=dark] #partners .ptl b{color:#33415a}
  .prow .no{grid-column:1/-1;font-size:15px;margin-bottom:4px}.prow .no::before{content:"No. "}.prow .t{font-size:17px}.prow .a{font-size:13px}.prow>.figc{grid-column:1/-1}
  .pth{aspect-ratio:1/1}.prow>.nofig{display:none}.prow.nf{grid-template-columns:minmax(0,1fr)}
 }
-/* spider logo: light and dark versions */
+/* lab logo: light and dark versions */
 .nav .brand img{height:38px;width:auto}
 .nav .brand .lgd{display:none}
 body.lg .nav.dark .brand #logo,html[data-theme=dark] .nav .brand #logo{display:none!important}
 body.lg .nav.dark .brand .lgd,html[data-theme=dark] .nav .brand .lgd{display:block}
-footer .fspd{height:46px;width:auto}
+footer .flgd{height:46px;width:auto}
 </style>
 <style>
 /* identity film */
@@ -865,7 +865,7 @@ footer .fspd{height:46px;width:auto}
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#home"><img id="logo" alt="" style="display:none"><img class="lgd" src="logo-spider-dark.svg?v=2" alt=""><span>NAMED Lab <small>HBNU</small></span></a>
+    <a class="brand" href="#home"><img id="logo" alt="" style="display:none"><img class="lgd" src="logo-dark.svg?v=1" alt=""><span>NAMED Lab <small>HBNU</small></span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="links" id="links">
       <a href="#home">Home</a>
@@ -1270,7 +1270,7 @@ footer .fspd{height:46px;width:auto}
 <footer>
   <div class="wrap fgrid">
     <div class="fbrand">
-      <a class="flogo" href="#home"><img class="fspd" src="logo-spider-dark.svg?v=2" alt=""><span>NAMED Lab</span></a>
+      <a class="flogo" href="#home"><img class="flgd" src="logo-dark.svg?v=1" alt=""><span>NAMED Lab</span></a>
       <p>Nano Advanced Manufacturing and Engineering Devices Laboratory<br>Department of Mechanical Engineering, Hanbat National University</p>
     </div>
     <div class="fcol">
@@ -1810,7 +1810,7 @@ function preFigs(){
   const page=figPage, run=()=>page.forEach(p=>{ if(okId(p.fig)||p.wfig) figUrl(p); });
   (window.requestIdleCallback||(f=>setTimeout(f,300)))(run);
 }
-if(REMOTE_IMAGES){const lg=$("#logo");lg.onload=()=>lg.style.display="block";lg.onerror=()=>lg.remove();lg.src="logo-spider.svg?v=2";}
+if(REMOTE_IMAGES){const lg=$("#logo");lg.onload=()=>lg.style.display="block";lg.onerror=()=>lg.remove();lg.src="logo.svg?v=3";}
 
 /* ---------- admin mode (owner and editors only) ---------- */
 const FORMS={
@@ -2199,7 +2199,7 @@ var lvl=small?1:0,pq=null;setInterval(function(){if(v.paused||document.hidden||!
 var hs=document.querySelector('.page[data-page="home"] .hero');if(hs&&'IntersectionObserver' in window&&typeof hero!=='undefined')new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting)hero.start();else hero.stop()}).observe(hs);
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;run()},{threshold:.25}).observe(v.parentNode);
 function close(){if(!box||!box.classList.contains('on'))return;f.pause();box.classList.remove('on');document.documentElement.style.overflow='';b.focus({preventScroll:true});run()}
-b.addEventListener('click',function(){if(!box){box=document.createElement('div');box.className='filmbox';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Lab film');box.innerHTML='<video controls playsinline poster="film-poster.jpg" src="film.mp4"></video><button type="button" aria-label="Close">\u00d7</button>';document.body.appendChild(box);f=box.firstChild;box.lastChild.onclick=close;box.addEventListener('click',function(e){if(e.target===box)close()});f.addEventListener('ended',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});window.addEventListener('hashchange',close)}
+b.addEventListener('click',function(){if(!box){box=document.createElement('div');box.className='filmbox';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Lab film');box.innerHTML='<video controls playsinline poster="film-poster.jpg" src="film.mp4?v=2"></video><button type="button" aria-label="Close">\u00d7</button>';document.body.appendChild(box);f=box.firstChild;box.lastChild.onclick=close;box.addEventListener('click',function(e){if(e.target===box)close()});f.addEventListener('ended',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});window.addEventListener('hashchange',close)}
 f.currentTime=0;box.classList.add('on');document.documentElement.style.overflow='hidden';v.pause();var p=f.play();if(p)p.catch(function(){});box.lastChild.focus()});
 })();
 </script>
