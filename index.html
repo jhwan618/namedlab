@@ -875,6 +875,18 @@ footer .flgd{height:46px;width:auto}
 .film .mark{left:22px;right:22px;top:calc(75vw + 12px);transform:none;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}
 .film .mark img{height:66px;grid-row:1/5;margin:2px 0 0}.film .mark b{font-size:22px}.film .mark em{font-size:14.5px;margin:2px 0 7px}.film .mark span{font-size:11.5px;line-height:1.4}.film .mark span br{display:none}
 }
+.fields{background:#030a16;color:#fff;padding:8px 0 60px}
+.fields nav{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.fields nav a{display:block;padding:20px 0 4px;border-top:1px solid rgba(255,255,255,.24);color:#fff;text-decoration:none;transition:border-color .25s}
+.fields nav i{display:block;font-style:normal;font-weight:500;font-size:14px;color:#9adbff;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.fields nav b{display:block;font-weight:600;font-size:19px;line-height:1.32;letter-spacing:-.015em;text-wrap:balance}
+.fields nav a:hover{border-color:#9adbff}.fields nav a:hover b{color:#cdeeff}
+.fields a:focus-visible{outline:2px solid var(--sky);outline-offset:4px}
+.fields .wb{display:inline-flex;margin-top:36px;padding:14px 24px;border-radius:999px;background:#fff;color:#0a2040;font-weight:500;font-size:17px;line-height:1.1;text-decoration:none}
+.fields .wb:hover{background:#dcebfb}
+.thrust{scroll-margin-top:96px}
+@media(max-width:980px){.fields nav{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.fields{padding:4px 0 44px}.fields nav{grid-template-columns:1fr;gap:0}.fields nav a{display:grid;grid-template-columns:34px 1fr;padding:15px 0;align-items:baseline}.fields nav i{margin:0}.fields nav b{font-size:17px}.fields .wb{margin-top:20px}}
 .filmbox{position:fixed;inset:0;z-index:400;background:rgba(2,6,14,.95);display:none;place-items:center}.filmbox.on{display:grid}
 .filmbox video{width:min(96vw,calc(88vh*16/9));max-height:88vh;aspect-ratio:16/9;background:#000;border-radius:10px}
 .filmbox button{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1;cursor:pointer}
@@ -943,17 +955,8 @@ footer .flgd{height:46px;width:auto}
     </div></div>
   </section>
 
-  <section class="band alt">
-    <div class="wrap">
-      <div class="head row">
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <p class="eyebrow">Research fields</p>
-          <h2 class="h-lg">Four fields,<br>one root.</h2>
-        </div>
-        <a class="more" href="#research">All research</a>
-      </div>
-      <div class="bento" id="homeRes"></div>
-    </div>
+  <section class="fields navy" aria-label="Research fields">
+    <div class="wrap"><nav id="homeRes" aria-label="Research fields"></nav><a class="wb" href="#research">Explore our research</a></div>
   </section>
 
   <section class="band">
@@ -1752,11 +1755,10 @@ function renderResearch(){
   $("#rPhT").textContent=g("phil").t||""; $("#rPhL").textContent=g("phil").b||"";
   const figs=(x,id)=>{ const L=gSrcs(x); return L.length?`<div class="rfigs">${L.map((u,k)=>`<button type="button" class="rfig" data-view="research:${id}:${k}" aria-label="Enlarge figure: ${esc(x.t)}"><img src="${esc(u)}" alt="${esc(x.t)} figure ${k+1}" loading="lazy" onerror="this.parentNode.remove()"><span class="zm">Click to enlarge</span></button>`).join("")}</div>`:""; };
   const TH=R.filter(x=>/^t\d+$/.test(x.id)).sort((a,b)=>a.id.slice(1)-b.id.slice(1));
-  $("#homeRes").innerHTML=TH.map((x,i)=>{ const u=okId(x.th)?blobSrc(x.th):(gSrcs(x)[0]||"");
-    return `<a class="card half rcard" href="#research"><div class="art"><canvas data-art="${ART[i%3]}"></canvas>${u?`<img src="${esc(u)}" alt="${esc(x.t)}" loading="lazy" onerror="this.remove()">`:""}</div><div class="txt">${x.k?`<span class="k">${esc(x.k)}</span>`:""}<h3 class="h-md">${esc(x.t)}</h3>${x.s?`<p>${esc(x.s)}</p>`:""}</div></a>`; }).join("");
+  $("#homeRes").innerHTML=TH.map((x,i)=>`<a href="#research" data-thr="${esc(x.id)}"><i>0${i+1}</i><b>${esc(x.t)}</b></a>`).join("");
   const ov=g("ov"); $("#rOvT").textContent=ov.t||""; $("#rOvL").textContent=ov.b||""; $("#rOv").outerHTML=(figs(ov,"ov")||`<div class="rfigs"></div>`).replace('class="rfigs"','class="rfigs" id="rOv"');
   $("#thrusts").innerHTML=R.filter(x=>/^t\d+$/.test(x.id)).map(x=>x.id).sort((a,b)=>a.slice(1)-b.slice(1)).map((id,i)=>{ const x=g(id), F=figs(x,id);
-    return `<article class="thrust"><div class="tx"><div><p class="no">THRUST 0${i+1}</p><h2 class="h-lg" style="margin-top:12px">${esc(x.t)}</h2><button class="adm ebtn" data-edit="research:${id}" style="margin-top:18px">글·그림 편집</button></div><ul>${String(x.b||"").split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>${F||`<div class="fig"><canvas data-art="${ART[i%3]}"></canvas></div>`}</article>`; }).join("");
+    return `<article class="thrust" id="thr-${id}"><div class="tx"><div><p class="no">THRUST 0${i+1}</p><h2 class="h-lg" style="margin-top:12px">${esc(x.t)}</h2><button class="adm ebtn" data-edit="research:${id}" style="margin-top:18px">글·그림 편집</button></div><ul>${String(x.b||"").split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>${F||`<div class="fig"><canvas data-art="${ART[i%3]}"></canvas></div>`}</article>`; }).join("");
   drawAllArt();
 }
 const OPEN_CARD=`<div class="mem open"><div class="ph av"><span class="ini">Open position</span></div><b>This could be you</b><span><a href="#join">See how to join ›</a></span></div>`;
@@ -2163,6 +2165,13 @@ function route(first){
   drawAllArt(); id==="home"?hero.start():hero.stop(); if(id==="publications") preFigs();
 }
 window.addEventListener("hashchange",route);
+/* field strip on the home page: open Research at that field, and hold it while figures above load */
+let thrGo="";
+$("#homeRes").addEventListener("click",e=>{ const a=e.target.closest("[data-thr]"); if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey) thrGo=a.dataset.thr; });
+window.addEventListener("hashchange",()=>{ const id=thrGo; thrGo=""; if(!id||location.hash!=="#research") return;
+  const el=document.getElementById("thr-"+id); if(!el) return;
+  let stop=false; const off=()=>{stop=true;}; ["wheel","touchstart","keydown","pointerdown"].forEach(k=>window.addEventListener(k,off,{once:true,passive:true}));
+  const t0=performance.now(), hold=()=>{ if(stop||location.hash!=="#research") return; if(Math.abs(el.getBoundingClientRect().top-96)>3) el.scrollIntoView({block:"start",behavior:"instant"}); if(performance.now()-t0<2500) setTimeout(hold,120); }; hold(); });
 const isMobileNav=()=>matchMedia("(max-width:980px)").matches;
 function setMenu(open){
   $("#links").classList.toggle("open",open); $("#burger").setAttribute("aria-expanded",open); $("#burger").setAttribute("aria-label",open?"Close menu":"Open menu");
