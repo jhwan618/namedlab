@@ -2211,10 +2211,10 @@ $$(".dd>a").forEach(a=>a.addEventListener("click",e=>{
 let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{drawAllArt();if($('.page.on').dataset.page==="home")hero.start();},150);});
 route(true);
 </script>
-<script src="banners.js?v=20261225c"></script>
+<script src="banners.js?v=20261227a"></script>
 <script>
-/* team banner: head count follows the member list */
-(function(){ function f(){ const P=eff("people"), n=g=>P.filter(m=>m.g===g).length; document.querySelectorAll('.page[data-page=researchers] svg.ill text').forEach(t=>{ if(/^Researchers \d+ · Interns \d+$/.test(t.textContent)) t.textContent=`Researchers ${n("researcher")} · Interns ${n("intern")}`; }); }
+/* team banner: the count is that of the members drawn in it */
+(function(){ function f(){ const D=new Set([...document.querySelectorAll('.page[data-page=researchers] svg.ill [data-m]')].map(x=>x.dataset.m)), P=eff("people").filter(m=>D.has(slug(m.n||""))), n=g=>P.filter(m=>m.g===g).length; document.querySelectorAll('.page[data-page=researchers] svg.ill text').forEach(t=>{ if(/^Researchers \d+ · Interns \d+$/.test(t.textContent)) t.textContent=`Researchers ${n("researcher")} · Interns ${n("intern")}`; }); }
   document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>setTimeout(f)):f(); })();
 </script>
 <script src="members.js?v=20261227a"></script>
