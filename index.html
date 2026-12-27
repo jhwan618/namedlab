@@ -2217,7 +2217,7 @@ route(true);
 (function(){ function f(){ const D=new Set([...document.querySelectorAll('.page[data-page=researchers] svg.ill [data-m]')].map(x=>x.dataset.m)), P=eff("people").filter(m=>D.has(slug(m.n||""))), n=g=>P.filter(m=>m.g===g).length; document.querySelectorAll('.page[data-page=researchers] svg.ill text').forEach(t=>{ if(/^Researchers \d+ · Interns \d+$/.test(t.textContent)) t.textContent=`Researchers ${n("researcher")} · Interns ${n("intern")}`; }); }
   document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>setTimeout(f)):f(); })();
 </script>
-<script src="members.js?v=20261227a"></script>
+<script src="members.js?v=20261227b"></script>
 <script src="xmas.js?v=20261211"></script>
 <script src="glass.js?v=20261211c"></script>
 <script src="theme.js?v=20261211d"></script>

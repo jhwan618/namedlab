@@ -11,7 +11,7 @@ fom.json = {"title": "Adhesion energy vs. fibre diameter",
                     {"n": "NAMED target", "x": 80, "y": 2.0, "k": "target"}],
             "legend": ["Published", "This week's paper", "Where we aim"]}                          # optional, in the brief's language
 Every lit/trigger value must come from a paper named in the brief's sources; a target is the lab's aim, never a result.
-3 to 9 points; names of 28 characters or fewer.
+3 to 9 points; names of 28 characters or fewer. A kind with no point (no trigger value, say) is left out of the legend.
 """
 import json, math, sys
 from xml.sax.saxutils import escape as esc
@@ -44,7 +44,7 @@ def fmt(v):
     if v == 0:
         return "0"
     a = abs(v)
-    if a >= 1e5 or a < 1e-3:
+    if a >= 1e5 or a < 9e-5:
         e = int(math.floor(math.log10(a)))
         m = v / 10 ** e
         return ("%g×10^%d" % (round(m, 2), e)).replace("1×", "") if abs(m - 1) < 1e-9 else "%g×10^%d" % (round(m, 2), e)
@@ -159,6 +159,8 @@ def main():
     x = 18 if two else 22
     y = H - 12
     for mk, t in zip(("lit", "trigger", "target"), lg):
+        if not any(p.get("k", "lit") == mk for p in P):
+            continue
         if mk == "lit":
             o.append('<circle cx="%d" cy="%d" r="5" fill="%s"/>' % (x + 5, y - 4, LIT))
         elif mk == "trigger":
